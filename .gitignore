@@ -3,3 +3,12 @@ terraform/*.hcl
 terraform/*.tfvars
 terraform/users.tf
 .env
+.venv
+documents.txt
+*.json
+__pycache__
+airflow/logs
+airflow/plugins
+.vscode
+logs/*.sql
+python/*.log

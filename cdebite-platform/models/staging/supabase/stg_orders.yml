@@ -1,0 +1,77 @@
+
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staging model for customer orders, applying data type casting, standardisation, and basic data cleaning to raw order records."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [order_id]
+      - type: not_null
+        columns: [order_id]
+
+
+    columns:
+      - name: order_id
+        description: "Unique identifier assigned to each customer order."
+
+      - name: user_id
+        description: "Unique identifier of the customer who placed the order."
+
+      - name: restaurant_id
+        description: "Unique identifier of the restaurant receiving the order."
+
+      - name: delivery_latitude
+        description: "Latitude coordinate of the order's delivery location."
+
+      - name: delivery_longitude
+        description: "Longitude coordinate of the order's delivery location."
+
+      - name: courier_id
+        description: "Unique identifier of the courier assigned to deliver the order."
+
+      - name: promo_code
+        description: "Promotional code applied to the order, if applicable."
+
+      - name: order_status
+        description: "Current or final status of the order, such as placed, preparing, delivered, or cancelled."
+
+      - name: subtotal_amount
+        description: "Total cost of the ordered items before delivery fees and discounts."
+
+      - name: delivery_fee
+        description: "Fee charged for delivering the order to the customer."
+
+      - name: discount_amount
+        description: "Total discount applied to the order."
+
+      - name: total_amount
+        description: "Final amount charged for the order after applicable fees and discounts."
+
+      - name: order_placed_time
+        description: "Date and time when the customer placed the order."
+
+      - name: preparation_time
+        description: "Date and time when the restaurant started preparing the order."
+
+      - name: picked_time
+        description: "Date and time when the courier collected the order from the restaurant."
+
+      - name: delivery_time
+        description: "Date and time when the order was delivered to the customer."
+
+      - name: cancellation_time
+        description: "Date and time when the order was cancelled, if applicable."
+
+      - name: updated_at
+        description: "Date and time when the order record was last updated."
+
+      - name: src
+        description: "Identifies the original data source of the record."
+
+      - name: load_time
+        description: "Timestamp indicating when the record was loaded into the data storage layer."

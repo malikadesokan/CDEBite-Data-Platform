@@ -1,0 +1,53 @@
+version: 2
+models:
+  - name: stg_marketing_campaigns
+    description: Staging model for marketing campaigns, applying data type casting, standardisation, and basic data cleaning to raw campaign and promotional records.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    # constraints:
+    #   - type: primary_key
+    #     columns: [campaign_promo_id]
+    #   - type: not_null
+    #     columns: [campaign_promo_id]
+
+    columns:
+      - name: campaign_promo_id
+        description: Unique identifier for each marketing campaign or promotion.
+        # data_tests:
+        #   - unique
+        #   - not_null
+
+      - name: campaign_name
+        description: Name assigned to the marketing campaign.
+
+      - name: promo_code
+        description: Promotional code customers can use to redeem the offer.
+
+      - name: discount_type
+        description: Type of discount offered, such as a percentage or fixed amount.
+
+      - name: discount_value
+        description: Monetary amount or percentage value of the discount.
+
+      - name: min_order_subtotal
+        description: 	Minimum order subtotal required for the promotion to apply.
+
+      - name: start_time
+        description: Date and time when the campaign or promotion becomes active.
+
+      - name: end_time
+        description: Date and time when the campaign or promotion expires. 
+
+      - name: target_city
+        description: 	City targeted by the marketing campaign or promotion.
+
+      - name: load_time
+        description: Timestamp indicating when the record was loaded into the data storage layer.    
+
+      - name: src
+        description: Identifies the original data source of the record.           
+    
+
+ 

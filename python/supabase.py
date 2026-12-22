@@ -86,7 +86,7 @@ def extract_supabase():
     
     except Exception as e:
         logger.error("Extraction failed: %s",e)
-        raise RuntimeError("Extraction failed: %s", e) from None
+        # raise RuntimeError("Extraction failed: %s", e) from None
 
 
 

@@ -1,0 +1,50 @@
+version: 2
+models:
+  - name: stg_payments
+    description: "Staging model for payment transactions, applying data type casting, standardisation, and basic data cleaning to raw payment records."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [payment_id]
+      - type: not_null
+        columns: [payment_id]
+
+    columns:
+      - name: payment_id
+        description: "Unique identifier assigned to each payment transaction."
+
+      - name: order_id
+        description: "Unique identifier linking the payment to its associated customer order."
+
+      - name: payment_method
+        description: "Payment method used by the customer to complete the transaction."
+
+      - name: payment_status
+        description: "Status of the payment transaction, such as successful, pending, or failed."
+
+      - name: amount
+        description: "Total monetary amount associated with the payment transaction."
+
+      - name: currency
+        description: "Currency in which the payment transaction was processed."
+
+      - name: provider_txn_ref
+        description: "Transaction reference assigned by the payment service provider."
+
+      - name: attempt_number
+        description: "Sequential number indicating the payment attempt for the associated order."
+
+      - name: created_at
+        description: "Date and time when the payment record was created."
+
+      - name: updated_at
+        description: "Date and time when the payment record was last updated."
+
+      - name: src
+        description: "Identifies the original data source of the record."
+
+      - name: load_time
+        description: "Timestamp indicating when the record was loaded into the data storage layer."

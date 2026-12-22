@@ -1,0 +1,33 @@
+name: cdebite_platform
+
+profile: cdebite-platform
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# seeds:
+#   # Builds seeds into '<your_schema_name>_raw'
+#   cdebite:
+#     +schema: raw
+
+models:
+  cdebite-platform:
+   # Materialize staging models as views, and marts as tables
+    staging:
+      +materialized: view
+      +dataset: staging_layer
+
+    intermediate:
+      +materialized: view
+      +dataset: intermediate_layer
+    marts:
+      +materialized: table
+      +dataset: mart_layer

@@ -1,0 +1,47 @@
+
+version: 2
+
+models:
+  - name: stg_users
+    description: "Staging model for customer information, applying data type casting, standardisation, and basic data cleaning to raw user records."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [user_id]
+      - type: not_null
+        columns: [user_id]      
+    
+    
+    columns:
+      - name: user_id
+        description: "Unique identifier assigned to each customer."
+
+      - name: full_name
+        description: "Full name of the customer registered on the platform."
+
+      - name: email
+        description: "Email address associated with the customer's account."
+
+      - name: phone_number
+        description: "Contact telephone number associated with the customer's account."
+
+      - name: city
+        description: "City where the customer is based."
+
+      - name: signup_at
+        description: "Date and time when the customer registered on the platform."
+
+      - name: account_status
+        description: "Current status of the customer's account."
+
+      - name: updated_at
+        description: "Date and time when the customer record was last updated."
+
+      - name: src
+        description: "Identifies the original data source of the record."
+
+      - name: load_time
+        description: "Timestamp indicating when the record was loaded into the data storage layer."

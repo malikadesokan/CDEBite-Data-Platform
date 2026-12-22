@@ -1,0 +1,46 @@
+==================== 2026-12-22T16:09:11.338301Z | 01a29e83-8da8-7cf3-a932-570ba3346f4e ====================
+16:09:11.338443 [info ]: Installing dbt project and profile setup
+16:09:11.339813 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+16:09:11.339947 [info ]: Success Project created successfully!
+16:09:11.339973 [info ]: Info Project name: jaffle_shop
+16:09:11.339979 [info ]: Info Project directory: jaffle_shop
+16:09:19.299462 [info ]: Info Using existing profile 'cdebite-platform'
+16:09:19.299621 [info ]: Success Set profile 'cdebite-platform' in dbt_project.yml
+16:09:19.299637 [info ]: Validating profile inputs, adapters, and connection
+
+16:09:19.299655 [info ]: dbt 2.0.20
+16:09:19.299909 [info ]: Started loading project
+16:09:19.300699 [info ]: Loading ~/.dbt/profiles.yml
+16:09:19.301282 [info ]: Finished loading project [  0.00s]
+16:09:19.301372 [info ]: Started debugging
+16:09:19.301425 [info ]: Debugging profile: prod
+16:09:19.301438 [info ]: Debugging dbt version: 2.0.20
+16:09:19.301442 [info ]: Debugging platform: linux x86_64 (unix)
+16:09:19.301459 [info ]: Debugging adapter type: bigquery (remote)
+16:09:19.303175 [info ]: Debugging dependencies:
+  git: OK
+16:09:19.303314 [info ]: Debugging connection:
+  "database": "cdebite-v2-516921",
+  "schema": "landing_layer",
+  "priority": "interactive",
+  "method": "service-account",
+  "location": "EU",
+  "dataproc_batch": null
+16:09:19.303777 [debug]: BigQuery driver resolved: bigquery 0.21.0.dev+dbt0.21.29
+16:09:19.323587 [debug]: borrow_tlocal_connection() took 19.889075ms
+16:09:19.324742 [debug]: create_debug_span(...).entered() took 30.589µs
+16:09:20.709099 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.384300234s
+16:09:20.709152 [debug]: reader.schema() took 906ns
+16:09:21.018892 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.694116717s
+16:09:21.019084 [debug]: concat_batches + normalize_result_column_names took 151.183µs
+16:09:21.019136 [debug]: record_current_span_status_from_attrs took 36.72µs
+16:09:21.019160 [debug]: Query executed on node unknown:
+select 1 as id
+16:09:21.019186 [debug]: drop(query_span_guard) (span exit/export) took 43.651µs
+16:09:21.019294 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 1.695678059s
+16:09:21.019315 [info ]: Debugging connection test: OK (1.7s)
+16:09:21.019573 [info ]: Debugged All checks passed!
+16:09:21.019645 [info ]: Finished debugging [  1.72s]
+16:09:21.060625 [info ]: 
+==================== Execution Summary =====================
+Finished 'init' successfully for target 'prod' [9.7s]

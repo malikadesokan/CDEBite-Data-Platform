@@ -1,0 +1,43 @@
+version: 2
+models:
+  - name: stg_couriers
+    description: Staging model for courier information, applying data type casting, standardisation, and basic data cleaning to the raw courier records.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [courier_id]
+      - type: not_null
+        columns: [courier_id]
+
+    columns:
+      - name: courier_id
+        description: Unique identifier assigned to each courier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: fullname
+        description: Full name of the courier.
+
+      - name: phone_number
+        description: Contact telephone number of the courier.
+
+      - name: city
+        description: City where the courier is based or operates.
+
+      - name: vehicle
+        description: Type of vehicle used by the courier.
+
+      - name: created_at
+        description: 	Date and time when the courier record was created.
+
+      - name: load_time
+        description: Timestamp indicating when the record was loaded into the data storage layer.
+
+      - name: src
+        description: Identifies the original data source of the record. 
+
+ 

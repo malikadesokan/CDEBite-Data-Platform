@@ -1,0 +1,42 @@
+
+version: 2
+
+models:
+  - name: stg_customer_support
+    description: "Staging model for customer support tickets, refunds, and order disputes, applying data type casting, standardisation, and basic data cleaning to raw support records."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [ticket_id]
+      - type: not_null
+        columns: [ticket_id]   
+    
+    
+    
+    columns:
+      - name: ticket_id
+        description: "Unique identifier assigned to each customer support ticket or dispute."
+
+      - name: order_id
+        description: "Unique identifier linking the support ticket, refund, or dispute to its associated customer order."
+
+      - name: reason
+        description: "Reason for the customer support request, refund, or order dispute."
+
+      - name: refund_amount
+        description: "Monetary amount refunded or requested for refund in relation to the order."
+
+      - name: status
+        description: "Current status of the support ticket, refund request, or dispute."
+
+      - name: created_at
+        description: "Date and time when the customer support ticket or dispute was created."
+
+      - name: src
+        description: "Identifies the system from which the customer support record originated."
+
+      - name: load_time
+        description: "Timestamp indicating when the record was loaded into the data storage layer."

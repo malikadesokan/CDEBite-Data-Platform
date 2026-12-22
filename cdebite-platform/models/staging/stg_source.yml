@@ -1,0 +1,86 @@
+sources:
+  - name: cdebite_platform
+    database: cdebite-v2-516921
+    description: Centralised data warehouse containing raw datasets ingested from Google Sheets, Supabase, and AWS S3 for transformation, modelling, and analytics
+    dataset: landing_layer
+    config:
+      enabled: true
+      meta:
+        owner: 
+      freshness:
+        warn_after:
+          count: 2
+          period: day
+
+    tables:
+      - name: app_events
+        description: Records user interactions and activities captured within the application.
+        config:
+          enabled: true
+          event_time: event_timestamp
+
+      - name: courier_shifts_incentives
+        description: Records courier shift schedules, working hours, and associated incentive payments.
+        config:
+          enabled: true
+          event_time: load_time
+
+      - name: couriers
+        description: Contains information about couriers, including their profiles and account details.
+        config:
+          enabled: true
+          event_time: created_at
+
+      - name: driver_gps_pings
+        description: Records courier GPS location updates to track movement and delivery routes.
+        config:
+          enabled: true
+          event_time: ping_timestamp
+
+      - name: marketing_campaigns_promos
+        description: Contains details of marketing campaigns, promotional offers, and associated discounts.
+        config:
+          enabled: true
+          event_time: start_date
+
+      - name: order_items
+        description: Records individual items included in customer orders, including quantities and prices.
+        config:
+          enabled: true
+          event_time: created_at
+
+      - name: orders
+        description: Contains customer order details, including order status, timestamps, and associated information.
+        config:
+          enabled: true
+          event_time: updated_at
+
+      - name: payments
+        description: Records payment transactions associated with customer orders, including payment amounts and statuses.
+        config:
+          enabled: true
+          event_time: updated_at
+
+      - name: restaurants
+        description: Contains restaurant details, including names, locations, and business information.
+        config:
+          enabled: true
+          event_time: updated_at
+
+      - name: restuarant_commission_contracts
+        description: Contains restaurant commission agreements, including commission rates and contractual terms.
+        config:
+          enabled: true
+          event_time: effective_from
+
+      - name: support_refunds_disputes
+        description: Records customer support cases, refund requests, and payment or order disputes.
+        config:
+          enabled: true
+          event_time: created_at
+
+      - name: users
+        description: Contains customer information, including personal profiles and account details.
+        config:
+          enabled: true
+          event_time: updated_at

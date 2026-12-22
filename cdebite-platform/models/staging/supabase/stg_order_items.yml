@@ -1,0 +1,49 @@
+version: 2
+models:
+  - name: stg_order_items
+    description: Staging model for order items, applying data type casting, standardisation, and basic data cleaning to raw order item records.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [order_item_id]
+      - type: not_null
+        columns: [order_item_id]
+
+    columns:
+      - name: order_item_id
+        description: Unique identifier for each order item record.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Unique identifier linking the item to its associated customer order.
+
+      - name: item_name
+        description: Name of the product included in the order.
+
+      - name: category
+        description: Category or classification of the ordered item.
+
+      - name: quantity
+        description: 	Number of units of the item included in the order.
+
+      - name: unit_price
+        description: 	Price charged for a single unit of the item.
+
+      - name: line_total
+        description: Total price for the item based on its quantity and unit price.
+
+      - name: created_at
+        description: Date and time when the order item record was created.
+
+      - name: load_time
+        description: Timestamp indicating when the record was loaded into the data storage layer.
+
+      - name: src
+        description: Identifies the original data source of the record. 
+
+ 

@@ -1,0 +1,65 @@
+version: 2
+models:
+  - name: stg_app_events
+    description: Staging model for application events, applying data type casting, standardisation, and basic data cleaning to the raw event records.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [event_id]
+      - type: not_null
+        columns: [event_id]
+
+    columns:
+      - name: event_id
+        description: Unique identifier for each application event.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: session_id
+        description: Identifier linking events to a specific user session.
+
+      - name: user_id
+        description: Unique identifier of the user who triggered the event.
+
+      - name: restaurant_id
+        description: Identifier of the restaurant associated with the event.
+
+      - name: event_name
+        description: 	Name or type of application event recorded.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['restaurant_viewed', 'app_opened', 'checkout_started', 'order_placed', item_added]
+
+      - name: event_timestamp
+        description: Date and time when the event occurred. 
+
+      - name: ingestion_time
+        description: Date and time the event was ingested into the data pipeline.
+
+      - name: promo_code
+        description: Promotional code associated with the event, if applicable. 
+
+      - name: device_platform
+        description: Platform or operating system used to access the application. 
+
+      - name: app_version
+        description: Version of the application used when the event occurred.
+
+      - name: city
+        description: City associated with the user's activity or event.
+
+      - name: event_properties
+        description: Additional attributes and contextual details associated with the event.
+
+      - name: load_time
+        description: Timestamp indicating when the record was loaded into the data storage layer.
+
+      - name: src
+        description: Identifies the original data source of the record. 
+
+ 

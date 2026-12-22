@@ -1,0 +1,62 @@
+version: 2
+models:
+  - name: stg_drivers_gps_pings
+    description: Staging model for driver GPS pings, applying data type casting, standardisation, and basic data cleaning to raw courier location records.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [ping_id]
+      - type: not_null
+        columns: [ping_id]
+
+    columns:
+      - name: ping_id
+        description: Unique identifier for each GPS ping record.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: courier_id
+        description: Unique identifier of the courier whose location is being recorded.
+
+      - name: order_id
+        description: Identifier of the order associated with the GPS ping, if applicable.
+
+      - name: ping_timestamp
+        description: Date and time when the courier's GPS location was recorded.
+
+      - name: received_at
+        description: Date and time when the GPS ping was received by the system.
+
+      - name: latitude
+        description: 	Latitude coordinate representing the courier's geographical location.
+
+      - name: longitude
+        description: Longitude coordinate representing the courier's geographical location.
+
+      - name: speed_kmh
+        description: Courier's recorded speed in kilometres per hour at the time of the ping. 
+
+      - name: heading_deg
+        description: Direction of the courier's movement in degrees.
+
+      - name: accuracy_m
+        description: Estimated GPS location accuracy in metres.
+
+      - name: courier_status
+        description: Courier's operational status at the time the GPS ping was recorded.
+
+      - name: battery_pct
+        description: Courier's device battery level expressed as a percentage.    
+
+      - name: load_time
+        description: Timestamp indicating when the record was loaded into the data storage layer.    
+
+      - name: src
+        description: Identifies the original data source of the record.           
+    
+
+ 

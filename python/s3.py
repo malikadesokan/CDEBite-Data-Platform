@@ -4,6 +4,8 @@ import pandas as pd
 import config
 from io import BytesIO
 import logging
+
+
 # 1. Connect to AWS S3
 s3 = boto3.client('s3',
                   aws_access_key_id = config.aws_access_key,

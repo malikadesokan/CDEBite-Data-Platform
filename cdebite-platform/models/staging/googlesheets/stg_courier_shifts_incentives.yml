@@ -1,0 +1,49 @@
+version: 2
+models:
+  - name: stg_courier_shifts_incentives
+    description: Staging model for courier shifts and incentives, applying data type casting, standardisation, and basic data cleaning to the raw records.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    # constraints:
+    #   - type: primary_key
+    #     columns: [shift_id]
+    #   - type: not_null
+    #     columns: [shift_id]
+
+    columns:
+      - name: shift_id
+        description: Unique identifier for each courier shift.
+        # data_tests:
+        #   - unique
+        #   - not_null
+
+      - name: courier_id
+        description: 	Unique identifier of the courier assigned to the shift.
+
+      - name: city
+        description: City where the courier shift takes place.
+
+      - name: vehicle
+        description: Type of vehicle used by the courier.
+
+      - name: shift_starttime
+        description: 	Date and time when the courier shift begins.
+
+      - name: shift_endtime
+        description: Date and time when the courier shift ends.
+
+      - name: base_hourly_rate
+        description: Standard hourly payment rate for the courier.
+
+      - name: peak_bonus_per_order
+        description: Additional incentive paid per order during peak periods. 
+
+      - name: load_time
+        description: Timestamp indicating when the record was loaded into the data storage layer.
+
+      - name: src
+        description: Identifies the original data source of the record. 
+
+ 

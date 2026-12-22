@@ -1,0 +1,68 @@
+
+version: 2
+
+models:
+  - name: enriched_orders
+    description: "Consolidated order-level dataset combining customer, restaurant, courier, item, payment, delivery and customer support information."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each customer order."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_order_items
+    description: "Order-level aggregation of item quantities and sales values."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_payment_summary
+    description: "Order-level summary of payment attempts and successful payment amounts."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_delivery_summary
+    description: "Order-level delivery performance metrics derived from order timestamps and GPS records."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_customer_performance
+    description: "Customer-level summary of order frequency, spending and purchasing behaviour."
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_restaurant_performance
+    description: "Restaurant-level summary of sales, order volumes and preparation performance."
+    columns:
+      - name: restaurant_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_courier_performance
+    description: "Courier-level summary of delivery productivity, working hours and estimated base pay."
+    columns:
+      - name: courier_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_marketing_performance
+    description: "Campaign-level summary of promotional orders, discounts and sales."
+    columns:
+      - name: campaign_promo_id
+        data_tests:
+          - unique
+          - not_null

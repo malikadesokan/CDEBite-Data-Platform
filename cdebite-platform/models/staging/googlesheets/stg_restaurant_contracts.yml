@@ -1,0 +1,43 @@
+
+version: 2
+
+models:
+  - name: stg_restaurant_contracts
+    description: "Staging model for restaurant commission contracts, applying data type casting, standardisation, and basic data cleaning to raw restaurant contract records."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [contract_id]
+      - type: not_null
+        columns: [contract_id]
+    
+    columns:
+      - name: contract_id
+        description: "Unique identifier assigned to each restaurant contract."
+
+      - name: restaurant_id
+        description: "Unique identifier of the restaurant associated with the contract."
+
+      - name: restaurant_name
+        description: "Name of the restaurant covered by the contract."
+
+      - name: commission_pct
+        description: "Percentage of restaurant sales charged by the platform as commission."
+
+      - name: onboarding_fee
+        description: "Fee charged to the restaurant for onboarding onto the platform."
+
+      - name: contract_start_date
+        description: "Date and time when the restaurant contract becomes effective."
+
+      - name: contract_end_date
+        description: "Date and time when the restaurant contract expires or ceases to be effective."
+
+      - name: src
+        description: "Identifies the system from which the restaurant contract record originated."
+
+      - name: load_time
+        description: "Timestamp indicating when the record was loaded into the data storage layer."

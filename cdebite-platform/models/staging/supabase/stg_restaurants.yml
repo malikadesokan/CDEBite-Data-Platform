@@ -1,0 +1,55 @@
+
+version: 2
+
+models:
+  - name: stg_restaurants
+    description: "Staging model for restaurant information, applying data type casting, standardisation, and basic data cleaning to raw restaurant records."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    constraints:
+      - type: primary_key
+        columns: [restaurant_id]
+      - type: not_null
+        columns: [restaurant_id]
+    
+    columns:
+      - name: restaurant_id
+        description: "Unique identifier assigned to each restaurant."
+
+      - name: restaurant_name
+        description: "Name of the restaurant."
+
+      - name: cuisine_type
+        description: "Type or category of cuisine offered by the restaurant."
+
+      - name: city
+        description: "City where the restaurant is located."
+
+      - name: street_address
+        description: "Street address of the restaurant."
+
+      - name: latitude
+        description: "Latitude coordinate representing the restaurant's geographical location."
+
+      - name: longitude
+        description: "Longitude coordinate representing the restaurant's geographical location."
+
+      - name: avg_prep_time_mins
+        description: "Average time, in minutes, required by the restaurant to prepare an order."
+
+      - name: is_active
+        description: "Indicates whether the restaurant is currently active on the platform."
+
+      - name: created_at
+        description: "Date and time when the restaurant record was created."
+
+      - name: updated_at
+        description: "Date and time when the restaurant record was last updated."
+
+      - name: src
+        description: "Identifies the original data source of the record."
+
+      - name: load_time
+        description: "Timestamp indicating when the record was loaded into the data storage layer."
