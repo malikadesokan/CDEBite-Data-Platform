@@ -1,0 +1,16 @@
+pandas==3.0.6
+sqlalchemy==2.1.4
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+google-api-python-client
+gspread-pandas
+google-auth-httplib2
+google-auth-oauthlib
+google-drive
+openpyxl
+google-cloud-storage
+boto3
+pyarrow
+awscli
+google-cloud-bigquery
+apache-airflow
