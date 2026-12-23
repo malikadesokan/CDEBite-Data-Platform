@@ -1,0 +1,136 @@
+
+version: 2
+
+models:
+
+
+  - name: dim_couriers
+    description: Dimension table containing courier attributes.
+    columns:
+      - name: courier_id
+        description: Unique courier identifier.
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: Dimension table containing customer attributes.
+    columns:
+      - name: user_id
+        description: Unique customer identifier.
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_marketing_campaigns
+    description: Dimension table containing marketing campaign details.
+    columns:
+      - name: campaign_promo_id
+        description: Unique campaign identifier.
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_restaurants
+    description: Dimension table containing restaurant attributes.
+    columns:
+      - name: restaurant_id
+        description: Unique restaurant identifier.
+        tests:
+          - unique
+          - not_null
+
+
+  - name: fct_app_events
+    description: Fact table containing application events.
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_courier_shifts
+    description: Fact table containing courier shift records.
+    columns:
+      - name: shift_id
+        tests:
+          - unique
+          - not_null
+
+
+  - name: fct_restaurant_contracts
+    description: Fact table containing restaurant contract information.
+    columns:
+      - name: contract_id
+        tests:
+          - unique
+          - not_null
+
+
+  - name: fct_deliveries
+    description: Fact table containing delivery transactions.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+
+
+  - name: fct_order_items
+    description: Fact table containing individual items within customer orders.
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: Fact table containing customer order transactions.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+
+  - name: fct_payments
+    description: Fact table containing payment transactions.
+    columns:
+      - name: payment_id
+        tests:
+          - unique
+          - not_null
+
+
+  - name: fct_courier_performance
+    description: Analytical fact table containing courier performance metrics.
+    columns:
+      - name: courier_id
+        tests:
+          - not_null
+
+
+  - name: fct_customer_performance
+    description: Analytical fact table containing customer performance metrics.
+    columns:
+      - name: user_id
+        tests:
+          - not_null
+
+
+  - name: fct_marketing_performance
+    description: Analytical fact table containing marketing campaign performance metrics.
+    columns:
+      - name: campaign_promo_id
+        tests:
+          - not_null
+
+
+  - name: fct_restaurant_performance
+    description: Analytical fact table containing restaurant performance metrics.
+    columns:
+      - name: restaurant_id
+        tests:
+          - not_null
+
