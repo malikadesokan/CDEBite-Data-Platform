@@ -14,7 +14,8 @@ def load_googlesheets_to_bq():
 
     job_config = bigquery.LoadJobConfig(
         source_format=bigquery.SourceFormat.PARQUET,
-        autodetect=True
+        autodetect=True,
+        write_disposition="WRITE_TRUNCATE"
     )
 
     for blob in blobs:
