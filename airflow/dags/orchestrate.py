@@ -2,6 +2,7 @@ from airflow.sdk import DAG
 from datetime import datetime
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.providers.standard.operators.empty import EmptyOperator
+import os
 
 DBT_PROJECT_DIR = "/opt/airflow/cdebite-platform"
 DBT_PROFILES_DIR = DBT_PROJECT_DIR
@@ -49,7 +50,7 @@ with DAG(
     dbt_debug = BashOperator(
         task_id="dbt_debug",
             env={
-        "GCP_PROJECT_ID": "your-gcp-project-id",
+        "GCP_PROJECT_ID": os.environ.get("GCP_PROJECT_ID"),
         "GOOGLE_APPLICATION_CREDENTIALS": "/opt/airflow/credentials.json",
     },
 
@@ -64,18 +65,23 @@ with DAG(
 
     dbt_build = BashOperator(
         task_id="dbt_build",
-        bash_command=(
-            f"dbt build "
-            f"--project-dir {DBT_PROJECT_DIR} "
-            f"--profiles-dir {DBT_PROFILES_DIR} "
-            f"--target prod"
-        ),
+        bash_command=f"cd {DBT_PROJECT_DIR} && dbt build"
     )
+
+    # dbt_intermediate = BashOperator(
+    #     task_id="dbt_intermediate",
+    #     bash_command=f"cd {DBT_PROJECT_DIR} && dbt build --select path:models/intermediate --target prod"
+    # )
+
+    # dbt_mart = BashOperator(
+    #     task_id="dbt_mart",
+    #     bash_command=f"cd {DBT_PROJECT_DIR} && dbt build --select path:models/mart --target prod"
+    # )
 
     end = EmptyOperator(
         task_id="end"
     )  
 
 
-
-extract >> extract_2 >> extract_3 >> load_sheets_to_bq >> load_s3_to_bq >> load_supabase_to_bq >> dbt_debug >> dbt_build
+(start >> extract >> extract_2 >> extract_3 >> load_sheets_to_bq >> load_s3_to_bq >> 
+ load_supabase_to_bq >> dbt_debug >> dbt_build >> end)
