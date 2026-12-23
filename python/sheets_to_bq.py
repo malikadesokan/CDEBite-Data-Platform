@@ -2,7 +2,7 @@ from google.cloud import bigquery
 from googlesheets import bucket
 import config
 
-
+print("Loading the Google Sheets data to BigQuery")
 def load_googlesheets_to_bq():
     bigquery_client = config.bigquery_client
     storage_client = config.storage_client
@@ -30,7 +30,7 @@ def load_googlesheets_to_bq():
                 f"{config.PROJECT_ID}.landing_layer.{table_name}"
             )
 
-            print(f'Loading {blob.name}...')
+            #print(f'Loading {blob.name}...')
 
             job = bigquery_client.load_table_from_uri(
                 gcs_uri,
@@ -42,9 +42,9 @@ def load_googlesheets_to_bq():
 
             job.result()
 
-            print(f'Successfully loaded {table_name} into BigQuery')
+            #print(f'Successfully loaded {table_name} into BigQuery')
 
-    print("GCS to BigQuery loading completed") 
+print("Loading Google Sheets Data to BigQuery completed") 
 
 
 if __name__ == "__main__":

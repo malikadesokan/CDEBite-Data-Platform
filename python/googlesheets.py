@@ -1,10 +1,7 @@
 import pandas as pd
 from datetime import datetime,timezone
 import config
-import logging
 
-logger = logging.getLogger(__name__)
-logging.basicConfig(filename='./extraction_logs.log', format='%(asctime)s | %(levelname)s | %(name)s | %(message)s',level=logging.INFO)
 
 # Authentication
 scopes = config.scopes
@@ -28,12 +25,12 @@ storage_client = config.storage_client
 bucket = config.bucket
 
 # Extract all files and load to GCS bucket
+print("Commencing Extraction")
+
 def extract():
     try:
 
         for filename,sheet_id in sheets.items():
-
-            logger.info(f'Extracting {filename}')
 
             sheet = client.open_by_key(sheet_id)
 
@@ -58,10 +55,11 @@ def extract():
 
             blob.upload_from_string(parquet_data, content_type='parquet')
 
-            logger.info(f'Successfully uploaded {filename} to GCS')
-    except Exception as e:
-        logger.error(e)
 
+    except Exception as e:
+        print(e)
+
+print('Successfully uploaded all files to GCS')
 
 
 if __name__ == '__main__':

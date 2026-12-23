@@ -19,6 +19,7 @@ BUCKET_PATH = os.getenv('gcs_uri')
 BUCKET_NAME = "cdebite-ingestion-bucket"
 DATASET_ID = "landing_layer"
 PREFIX = "s3/"
+bucket_name = 'cde-capstone-project'
 
 
 
@@ -28,7 +29,7 @@ DATABASE_URL = f"postgresql+psycopg2://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{
 aws_access_key = os.getenv("AWS_ACCESS_KEY_ID")
 aws_secret_key = os.getenv("AWS_SECRET_ACCESS_KEY")
 aws_region = os.getenv("AWS_DEFAULT_REGION")
-bucket_name = os.getenv('S3_BUCKET_NAME')
+aws_bucket_name = os.getenv('S3_BUCKET_NAME')
 
 
 # Google Sheets Authentication

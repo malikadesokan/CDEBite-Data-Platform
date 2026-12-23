@@ -4,6 +4,8 @@ import os
 from datetime import datetime,timezone
 import config
 
+print("Loading s3 Data to BigQuery")
+
 def load_s3_to_bq():
     # 2. Initialise clients
     storage_client = config.storage_client
@@ -95,17 +97,12 @@ def load_s3_to_bq():
         query_job = bigquery_client.query(query)
         query_job.result()
 
-        if query_job.state == "DONE":
-            print("All Done")
-        else:
-            print("Something is wrong")
+        # if query_job.state == "DONE":
+        #     print("All Done")
+        # else:
+        #     print("Something is wrong")
 
-        print(
-        f"{source_name}: {len(uris)} files loaded to BigQuery. "
-        f"\nTotal table rows: {table.num_rows}"
-    )
-
-    print("All data loaded to BigQuery")
+print("All data loaded to BigQuery")
 
 if __name__ == "__main__":
     load_s3_to_bq()

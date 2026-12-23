@@ -1,14 +1,13 @@
-from google.cloud import bigquery, storage
-from supabase import bucket
+from google.cloud import bigquery
 import config
 
-
+print("Loading Supabase Postgres to BigQuery")
 def load_supabase_to_bq():
     bigquery_client = config.bigquery_client
     storage_client = config.storage_client
 
     blobs = storage_client.list_blobs(
-        bucket,
+        config.bucket,
         prefix="supabase/"
     )
 
@@ -31,7 +30,7 @@ def load_supabase_to_bq():
                 f"cdebite-v2-516921.landing_layer.{table_name}"
             )
 
-            print(f'Loading {blob.name}...')
+            #print(f'Loading {blob.name}...')
 
             job = bigquery_client.load_table_from_uri(
                 gcs_uri,
@@ -43,9 +42,9 @@ def load_supabase_to_bq():
 
             job.result()
 
-            print(f'Successfully loaded {table_name} into BigQuery')
+            #print(f'Successfully loaded all tables into BigQuery')
 
-    print("GCS to BigQuery loading completed") 
+print("Successfully loaded all tables into BigQuery'") 
 
 
 if __name__ == "__main__":

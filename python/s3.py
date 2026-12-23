@@ -3,22 +3,20 @@ import boto3
 import pandas as pd
 import config
 from io import BytesIO
-import logging
 
-
-# 1. Connect to AWS S3
+# Connects to AWS S3
 s3 = boto3.client('s3',
                   aws_access_key_id = config.aws_access_key,
                   aws_secret_access_key = config.aws_secret_key,
                   region_name = config.aws_region)
 
-# 2. Specify bucket name
-bucket_name = 'cde-capstone-project'
+# Specify bucket name
+bucket_name = config.bucket_name
 
-# 3. Create paginator
+# Create paginator
 paginator = s3.get_paginator('list_objects_v2')
 
-# 4. Store extracted DataFrames
+# Store extracted DataFrames
 dataframes = {}
 
 # Connect to GCS bucket
@@ -27,11 +25,11 @@ storage_client = config.storage_client
 
 bucket = config.bucket
 
-logger = logging.getLogger(__name__)
 
-logging.basicConfig(filename='./extraction_logs.log', format='%(asctime)s | %(levelname)s | %(name)s | %(message)s',level=logging.INFO)
 
-# 5. Iterate through all folders and files
+# Iterate through all folders and files
+print("Data Extraction commencing ...")
+
 def extract_s3():
     try:
         for page in paginator.paginate(Bucket=bucket_name):
@@ -40,7 +38,6 @@ def extract_s3():
 
                 file_name = file['Key']
 
-                # Extract only Parquet files
                 if file_name.lower().endswith('.parquet'):
 
                     obj = s3.get_object(
@@ -50,7 +47,6 @@ def extract_s3():
 
                     file_content = obj['Body'].read()
 
-                    # Read Parquet file into DataFrame
                     df = pd.read_parquet(BytesIO(file_content))
 
                     blob = bucket.blob(f's3/{file_name}')
@@ -64,16 +60,17 @@ def extract_s3():
                     blob.upload_from_string(file_content, content_type='parquet')
                     
                     load_time = datetime.now(timezone.utc).isoformat()
-                    # Display results
-                    logger.info(f"{file_name} saved successfully to GCS bucket")
+
+
     except PermissionError as e:
-        logger.error("Permission error: %s", e)
+        print("Permission error: %s", e)
         raise RuntimeError("Extraction failed: %s", e) from None
 
     except Exception as e:
-        logger.error("Extraction failed: %s",e)
+        print("Extraction failed: %s",e)
         raise RuntimeError("Extraction failed: %s", e) from None
-    
+
+print("All partitioned parquet saved successfully to GCS bucket")
 
 if __name__ == '__main__':
     extract_s3()
