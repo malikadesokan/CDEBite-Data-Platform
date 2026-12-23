@@ -6,6 +6,7 @@ WITH campaign_promos AS (
 cleaned AS (
     SELECT
         CAST(campaign_promo_id AS STRING) AS campaign_promo_id,
+        ROW_NUMBER() OVER(PARTITION BY campaign_promo_id ORDER BY start_date DESC) AS num,
         CAST(LOWER(campaign_name) AS STRING) AS campaign_name,
         CAST(LOWER(promo_code) AS STRING) AS promo_code,
         CAST(discount_type AS STRING) AS discount_type,
@@ -20,3 +21,4 @@ cleaned AS (
 )
 
 SELECT * FROM cleaned
+WHERE num = 1

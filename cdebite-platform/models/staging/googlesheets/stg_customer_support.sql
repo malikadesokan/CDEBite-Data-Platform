@@ -6,6 +6,7 @@ WITH support AS (
 cleaned AS (
     SELECT
         CAST(ticket_id AS STRING) AS ticket_id,
+        ROW_NUMBER() OVER(PARTITION BY ticket_id ORDER BY created_at DESC) AS num,
         CAST(order_id AS STRING) AS order_id,
         CAST(reason AS STRING) AS reason,
         CAST(refund_amount AS NUMERIC) AS refund_amount,
@@ -17,3 +18,4 @@ cleaned AS (
 )
 
 SELECT * FROM cleaned
+WHERE num = 1 

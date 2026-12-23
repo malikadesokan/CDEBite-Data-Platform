@@ -6,18 +6,18 @@ models:
       persist_docs:
         relation: true
         columns: true
-    # constraints:
-    #   - type: primary_key
-    #     columns: [shift_id]
-    #   - type: not_null
-    #     columns: [shift_id]
+    constraints:
+      - type: primary_key
+        columns: [shift_id]
+      - type: not_null
+        columns: [shift_id]
 
     columns:
       - name: shift_id
         description: Unique identifier for each courier shift.
-        # data_tests:
-        #   - unique
-        #   - not_null
+        data_tests:
+          - unique
+          - not_null
 
       - name: courier_id
         description: 	Unique identifier of the courier assigned to the shift.

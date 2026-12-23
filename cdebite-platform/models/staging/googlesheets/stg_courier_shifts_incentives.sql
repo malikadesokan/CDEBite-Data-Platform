@@ -3,8 +3,9 @@ WITH courier_shifts_incentives AS (
 ),
 
 cleaned AS (
-    SELECT
+    SELECT DISTINCT
         CAST(shift_id AS STRING) AS shift_id,
+        ROW_NUMBER() OVER(PARTITION BY shift_id ORDER BY shift_start_ts DESC) AS num,
         CAST(courier_id AS STRING) AS courier_id,
         CAST(city AS STRING) AS city,
         CAST(vehicle_type AS STRING) AS vehicle,
@@ -18,3 +19,4 @@ cleaned AS (
 )
 
 SELECT * FROM cleaned
+WHERE num = 1

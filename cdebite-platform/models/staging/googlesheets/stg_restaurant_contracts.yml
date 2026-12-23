@@ -17,6 +17,9 @@ models:
     columns:
       - name: contract_id
         description: "Unique identifier assigned to each restaurant contract."
+        data_tests:
+          - unique
+          - not_null
 
       - name: restaurant_id
         description: "Unique identifier of the restaurant associated with the contract."

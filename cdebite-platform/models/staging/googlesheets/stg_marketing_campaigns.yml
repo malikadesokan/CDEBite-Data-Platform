@@ -6,18 +6,18 @@ models:
       persist_docs:
         relation: true
         columns: true
-    # constraints:
-    #   - type: primary_key
-    #     columns: [campaign_promo_id]
-    #   - type: not_null
-    #     columns: [campaign_promo_id]
+    constraints:
+      - type: primary_key
+        columns: [campaign_promo_id]
+      - type: not_null
+        columns: [campaign_promo_id]
 
     columns:
       - name: campaign_promo_id
         description: Unique identifier for each marketing campaign or promotion.
-        # data_tests:
-        #   - unique
-        #   - not_null
+        data_tests:
+          - unique
+          - not_null
 
       - name: campaign_name
         description: Name assigned to the marketing campaign.

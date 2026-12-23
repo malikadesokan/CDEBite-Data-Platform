@@ -1,6 +1,6 @@
 name: cdebite_platform
 
-profile: cdebite-platform
+profile: cdebite_platform
 
 model-paths: ["models"]
 analysis-paths: ["analyses"]
@@ -19,7 +19,7 @@ clean-targets:
 #     +schema: raw
 
 models:
-  cdebite-platform:
+  cdebite_platform:
    # Materialize staging models as views, and marts as tables
     staging:
       +materialized: view

@@ -6,6 +6,7 @@ WITH restaurant_commission_contracts AS (
 cleaned AS (
     SELECT 
         CAST(contract_id AS STRING) AS contract_id,
+        ROW_NUMBER() OVER(PARTITION BY contract_id ORDER BY effective_from DESC) AS num,
         CAST(restaurant_id AS STRING) AS restaurant_id,
         CAST(restaurant_name AS STRING) AS restaurant_name,
         CAST(commission_pct AS NUMERIC) AS commission_pct,
@@ -18,3 +19,4 @@ cleaned AS (
 )
 
 SELECT * FROM cleaned
+WHERE num = 1

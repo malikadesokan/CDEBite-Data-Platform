@@ -1,4 +1,4 @@
-cdebite-platform:
+cdebite_platform:
   target: prod
 
   outputs:

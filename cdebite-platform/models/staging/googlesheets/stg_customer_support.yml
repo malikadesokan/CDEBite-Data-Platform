@@ -14,11 +14,12 @@ models:
       - type: not_null
         columns: [ticket_id]   
     
-    
-    
     columns:
       - name: ticket_id
         description: "Unique identifier assigned to each customer support ticket or dispute."
+        data_tests:
+          - unique
+          - not_null
 
       - name: order_id
         description: "Unique identifier linking the support ticket, refund, or dispute to its associated customer order."
