@@ -82,11 +82,8 @@ x-airflow-common:
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
     - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
-    - ../credentials.json:/opt/airflow/credentials.json:ro
-    - ../python:/opt/airflow/python
+    - ${AIRFLOW_PROJ_DIR:-.}/credentials.json:/opt/airflow/credentials.json:ro
     - ../cdebite-platform:/opt/airflow/cdebite-platform
-    - ../.env:/opt/airflow/.env
-    - ${HOME}/.aws:/home/airflow/.aws:ro
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     &airflow-common-depends-on
