@@ -4,6 +4,15 @@ import pandas as pd
 import config
 from io import BytesIO
 
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+)
+
+
+
 # Connects to AWS S3
 s3 = boto3.client('s3',
                   aws_access_key_id = config.aws_access_key,
@@ -28,7 +37,7 @@ bucket = config.bucket
 
 
 # Iterate through all folders and files
-print("Data Extraction commencing ...")
+logging.info("Data Extraction commencing ...")
 
 def extract_s3():
     try:
@@ -63,14 +72,14 @@ def extract_s3():
 
 
     except PermissionError as e:
-        print("Permission error: %s", e)
+        logging.info("Permission error: %s", e)
         raise RuntimeError("Extraction failed: %s", e) from None
 
     except Exception as e:
-        print("Extraction failed: %s",e)
+        logging.info("Extraction failed: %s",e)
         raise RuntimeError("Extraction failed: %s", e) from None
 
-print("All partitioned parquet saved successfully to GCS bucket")
+logging.info("All partitioned parquet saved successfully to GCS bucket")
 
 if __name__ == '__main__':
     extract_s3()

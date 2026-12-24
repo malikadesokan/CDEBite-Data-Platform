@@ -3,12 +3,19 @@ import pandas as pd
 from sqlalchemy import create_engine
 import config
 import io
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+)
+
 
 storage_client = config.storage_client
 
 bucket = config.bucket
 
-print("Extracting data from supabase postgres")
+logging.info("Extracting data from supabase postgres")
 
 def extract_supabase():
     try:
@@ -68,12 +75,12 @@ def extract_supabase():
 
         engine.dispose()
     except PermissionError as e:
-            print("Permission error: %s", e)
+            logging.info("Permission error: %s", e)
     
     except Exception as e:
-        print("Extraction failed: %s",e)
+        logging.info("Extraction failed: %s",e)
 
-print("All tables saved successfully to GCS bucket")
+logging.info("All tables saved successfully to GCS bucket")
 
 
 

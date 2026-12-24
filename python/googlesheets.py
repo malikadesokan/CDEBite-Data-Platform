@@ -1,6 +1,12 @@
 import pandas as pd
 from datetime import datetime,timezone
 import config
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+)
 
 
 # Authentication
@@ -25,9 +31,9 @@ storage_client = config.storage_client
 bucket = config.bucket
 
 # Extract all files and load to GCS bucket
-print("Commencing Extraction")
+logging.info("Commencing Extraction")
 
-def extract():
+def extract_googlesheets():
     try:
 
         for filename,sheet_id in sheets.items():
@@ -59,10 +65,10 @@ def extract():
     except Exception as e:
         print(e)
 
-print('Successfully uploaded all files to GCS')
+logging.info('Successfully uploaded all files to GCS')
 
 
 if __name__ == '__main__':
-    extract()
+    extract_googlesheets()
 
 
