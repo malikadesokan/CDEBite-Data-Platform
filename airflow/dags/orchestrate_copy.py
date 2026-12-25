@@ -1,6 +1,12 @@
 """Test"""
 import os
 from datetime import datetime
+
+from python.extract import full_extract
+from python.load import full_load
+from python.validation import (load_validation_check, extraction_validation_check,
+                               dbt_debug_validation_check, dbt_build_validation_check)
+                               
 from airflow.sdk import DAG
 
 from airflow.providers.standard.operators.bash import BashOperator
@@ -8,10 +14,7 @@ from airflow.providers.standard.operators.empty import EmptyOperator
 from airflow.providers.standard.operators.python import PythonOperator, BranchPythonOperator
 from airflow.providers.smtp.operators.smtp import EmailOperator
 
-from python.extract import full_extract
-from python.load import full_load
-from python.validation import (load_validation_check, extraction_validation_check,
-                               dbt_debug_validation_check, dbt_build_validation_check)
+
 
 
 DBT_PROJECT_DIR = "/opt/airflow/cdebite-platform"
