@@ -10,4 +10,4 @@ pyarrow
 google-cloud-bigquery
 gspread
 # apache-airflow
-# gcsfs
+gcsfs
