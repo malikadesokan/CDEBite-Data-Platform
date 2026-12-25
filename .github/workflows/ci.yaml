@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  lint:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -30,3 +30,25 @@ jobs:
       - name: Analysing the code with pylint
         run: |
           pylint --disable=import-error,duplicate-code $(git ls-files '*.py')
+
+  terraform:
+    name: Terraform Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v7
+
+      - name: terraform fmt
+        run: terraform fmt
+        path: ./terraform
+
+  dbt:
+    name: dbt Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v7
+
+      - name: dbt check
+        run: dbt parse
+        path: ./cdebite-platform
