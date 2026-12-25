@@ -5,12 +5,12 @@
 
 
 resource "google_storage_bucket" "cdebite_bucket" {
-  name     = "cdebite-ingestion-bucket"
-  location = var.region
+  name          = "cdebite-ingestion-bucket"
+  location      = var.region
   force_destroy = true
   storage_class = "STANDARD"
 
-  
+
 
 
   labels = {
