@@ -1,3 +1,5 @@
+"""Extracts the Data Source"""
+
 import logging
 from googlesheets import extract_googlesheets
 from supabase import extract_supabase
@@ -7,13 +9,14 @@ from s3 import extract_s3
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-    filename=f"extraction.log"
+    filename="extraction.log"
 )
 
 logger = logging.getLogger(__name__)
 
 
 def full_extract():
+    """This extracts all the data from the 3 data source"""
 
     extracts = {
         "Google Sheets": extract_googlesheets,
@@ -32,7 +35,7 @@ def full_extract():
             raise
 
     logger.info("All data extraction processes completed successfully.")
-    return
+
 
 if __name__ == "__main__":
     full_extract()

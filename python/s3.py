@@ -1,10 +1,11 @@
-from datetime import datetime,timezone
+"""Extracts data from s3 and saves it into GCS bucket"""
+from datetime import datetime, timezone
+from io import BytesIO
+import logging
 import boto3
 import pandas as pd
 import config
-from io import BytesIO
 
-import logging
 
 logging.basicConfig(
     level=logging.INFO,
@@ -12,15 +13,14 @@ logging.basicConfig(
 )
 
 
-
 # Connects to AWS S3
 s3 = boto3.client('s3',
-                  aws_access_key_id = config.aws_access_key,
-                  aws_secret_access_key = config.aws_secret_key,
-                  region_name = config.aws_region)
+                  aws_access_key_id=config.aws_access_key,
+                  aws_secret_access_key=config.aws_secret_key,
+                  region_name=config.aws_region)
 
 # Specify bucket name
-bucket_name = config.bucket_name
+BUCKET_NAME = config.bucket_name
 
 # Create paginator
 paginator = s3.get_paginator('list_objects_v2')
@@ -35,13 +35,14 @@ storage_client = config.storage_client
 bucket = config.bucket
 
 
-
 # Iterate through all folders and files
 logging.info("Data Extraction commencing ...")
 
+
 def extract_s3():
+    """Extracts the data from s3 into GCS bucket"""
     try:
-        for page in paginator.paginate(Bucket=bucket_name):
+        for page in paginator.paginate(Bucket=BUCKET_NAME):
 
             for file in page.get('Contents', []):
 
@@ -50,34 +51,35 @@ def extract_s3():
                 if file_name.lower().endswith('.parquet'):
 
                     obj = s3.get_object(
-                        Bucket=bucket_name,
+                        Bucket=BUCKET_NAME,
                         Key=file_name
                     )
 
                     file_content = obj['Body'].read()
 
-                    df = pd.read_parquet(BytesIO(file_content))
+                    pd.read_parquet(BytesIO(file_content))
 
                     blob = bucket.blob(f's3/{file_name}')
-                    
-                    blob.metadata = {
-                                "load_time": datetime.now(timezone.utc).isoformat(),
-                                "source": "S3 Bucket",
-                                "file_format": "parquet",
-                            }
-                    
-                    blob.upload_from_string(file_content, content_type='parquet')
-                    
-                    load_time = datetime.now(timezone.utc).isoformat()
 
+                    blob.metadata = {
+                        "load_time": datetime.now(timezone.utc).isoformat(),
+                        "source": "S3 Bucket",
+                        "file_format": "parquet",
+                    }
+
+                    blob.upload_from_string(
+                        file_content, content_type='parquet')
+
+                    datetime.now(timezone.utc).isoformat()
 
     except PermissionError as e:
         logging.info("Permission error: %s", e)
-        raise RuntimeError("Extraction failed: %s", e) from None
+        raise RuntimeError(f"Extraction failed: {e}") from None
 
     except Exception as e:
-        logging.info("Extraction failed: %s",e)
-        raise RuntimeError("Extraction failed: %s", e) from None
+        logging.info("Extraction failed: %s", e)
+        raise RuntimeError(f"Extraction failed: {e}") from None
+
 
 logging.info("All partitioned parquet saved successfully to GCS bucket")
 

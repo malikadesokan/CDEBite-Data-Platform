@@ -1,12 +1,12 @@
-
-from google.cloud import storage, bigquery
-import os
+"""Loads s3 Data from GCS bucket into BigQuery"""
 from datetime import datetime,timezone
+from google.cloud import bigquery
 import config
 
 print("Loading s3 Data to BigQuery")
 
 def load_s3_to_bq():
+    """This loads the s3 data into BigQuery"""
     # 2. Initialise clients
     storage_client = config.storage_client
     bigquery_client = config.bigquery_client

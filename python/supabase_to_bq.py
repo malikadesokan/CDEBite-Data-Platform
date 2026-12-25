@@ -1,8 +1,12 @@
+"""Loads tables from Supabase Postgres into BigQuery"""
 from google.cloud import bigquery
 import config
 
 print("Loading Supabase Postgres to BigQuery")
+
+
 def load_supabase_to_bq():
+    """Loads Data from Supabase Postgres into BigQuery"""
     bigquery_client = config.bigquery_client
     storage_client = config.storage_client
 
@@ -22,7 +26,7 @@ def load_supabase_to_bq():
 
         if blob.name.endswith(".parquet"):
 
-            table_name = blob.name.split("/")[-1].replace(".parquet","")
+            table_name = blob.name.split("/")[-1].replace(".parquet", "")
 
             gcs_uri = f"{config.BUCKET_PATH}/{blob.name}"
 
@@ -30,7 +34,7 @@ def load_supabase_to_bq():
                 f"cdebite-v2-516921.landing_layer.{table_name}"
             )
 
-            #print(f'Loading {blob.name}...')
+            # print(f'Loading {blob.name}...')
 
             job = bigquery_client.load_table_from_uri(
                 gcs_uri,
@@ -42,11 +46,11 @@ def load_supabase_to_bq():
 
             job.result()
 
-            #print(f'Successfully loaded all tables into BigQuery')
+            # print(f'Successfully loaded all tables into BigQuery')
 
-print("Successfully loaded all tables into BigQuery'") 
+
+print("Successfully loaded all tables into BigQuery'")
 
 
 if __name__ == "__main__":
     load_supabase_to_bq()
-

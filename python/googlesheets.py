@@ -1,7 +1,9 @@
-import pandas as pd
+"""Extracts data from Googlesheets """
 from datetime import datetime,timezone
-import config
 import logging
+import pandas as pd
+import config
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -34,6 +36,7 @@ bucket = config.bucket
 logging.info("Commencing Extraction")
 
 def extract_googlesheets():
+    """ Extracts the data from Googlesheets"""
     try:
 
         for filename,sheet_id in sheets.items():
@@ -62,7 +65,7 @@ def extract_googlesheets():
             blob.upload_from_string(parquet_data, content_type='parquet')
 
 
-    except Exception as e:
+    except PermissionError as e:
         print(e)
 
 logging.info('Successfully uploaded all files to GCS')
@@ -70,5 +73,3 @@ logging.info('Successfully uploaded all files to GCS')
 
 if __name__ == '__main__':
     extract_googlesheets()
-
-

@@ -1,9 +1,11 @@
-from datetime import datetime,timezone
+"""Loads tables from Supabase Postgres into GCS Bucket"""
+import io
+from datetime import datetime, timezone
+import logging
 import pandas as pd
 from sqlalchemy import create_engine
 import config
-import io
-import logging
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -17,10 +19,12 @@ bucket = config.bucket
 
 logging.info("Extracting data from supabase postgres")
 
+
 def extract_supabase():
+    """Extracts data from supabase postgres into GCS bucket"""
     try:
         engine = create_engine(
-        config.DATABASE_URL
+            config.DATABASE_URL
         )
 
         # Get all schemas and tables
@@ -36,7 +40,7 @@ def extract_supabase():
 
             tab = f'SELECT * FROM "{config.bucket_name}".{table}'
 
-            read_tab = pd.read_sql(tab,engine)
+            read_tab = pd.read_sql(tab, engine)
 
             id_columns = [
                 col for col in read_tab.columns
@@ -59,8 +63,8 @@ def extract_supabase():
             parquet_buffer.seek(0)
 
             blob = bucket.blob(
-                        f'supabase/{table}.parquet'
-                    )
+                f'supabase/{table}.parquet'
+            )
 
             blob.metadata = {
                 "load_time": datetime.now(timezone.utc).isoformat(),
@@ -68,26 +72,19 @@ def extract_supabase():
                 "file_format": "parquet",
             }
 
-            blob.upload_from_file(parquet_buffer, 
-                content_type='parquet')
-
-
+            blob.upload_from_file(parquet_buffer,
+                                  content_type='parquet')
 
         engine.dispose()
     except PermissionError as e:
-            logging.info("Permission error: %s", e)
-    
+        logging.info("Permission error: %s", e)
+
     except Exception as e:
-        logging.info("Extraction failed: %s",e)
+        logging.info("Extraction failed: %s", e)
+
 
 logging.info("All tables saved successfully to GCS bucket")
 
 
-
 if __name__ == '__main__':
     extract_supabase()
-
-
-
-
-
