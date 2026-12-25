@@ -6,15 +6,12 @@ from python.extract import full_extract
 from python.load import full_load
 from python.validation import (load_validation_check, extraction_validation_check,
                                dbt_debug_validation_check, dbt_build_validation_check)
-                               
 from airflow.sdk import DAG
 
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.providers.standard.operators.empty import EmptyOperator
 from airflow.providers.standard.operators.python import PythonOperator, BranchPythonOperator
 from airflow.providers.smtp.operators.smtp import EmailOperator
-
-
 
 
 DBT_PROJECT_DIR = "/opt/airflow/cdebite-platform"
@@ -37,7 +34,7 @@ with DAG(
     extract = PythonOperator(
         task_id="extraction",
         python_callable=full_extract,
-        )
+    )
 
     validate_extraction = BranchPythonOperator(
         task_id="validate_extraction",
@@ -89,7 +86,6 @@ with DAG(
         ),
         do_xcom_push=True,
     )
-
 
     validate_dbt_build = BranchPythonOperator(
         task_id="validate_dbt_build",
@@ -195,7 +191,6 @@ with DAG(
         task_id="end",
         trigger_rule="none_failed_min_one_success",
     )
-
 
     # DAG Flow
 
