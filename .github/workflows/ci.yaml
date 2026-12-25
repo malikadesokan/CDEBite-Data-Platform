@@ -3,8 +3,12 @@ name: CI
 on:
   push:
     branches: [main]
+    paths:
+      - "**.tf"
   pull_request:
     branches: [main]
+    paths:
+      - "**.tf"
 
 jobs:
   lint:
@@ -40,7 +44,6 @@ jobs:
 
       - name: terraform fmt
         run: terraform fmt
-        path: ./terraform
 
   dbt:
     name: dbt Validation
