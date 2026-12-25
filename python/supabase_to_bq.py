@@ -1,56 +1,38 @@
-"""Loads tables from Supabase Postgres into BigQuery"""
-from google.cloud import bigquery
+"""Load Supabase files into BigQuery."""
+
+import gcsfs
+import pandas as pd
 import config
+from google.cloud import bigquery
 
-print("Loading Supabase Postgres to BigQuery")
-
+bigquery_client = config.bigquery_client
+fs = gcsfs.GCSFileSystem(project=config.PROJECT_ID)
 
 def load_supabase_to_bq():
-    """Loads Data from Supabase Postgres into BigQuery"""
-    bigquery_client = config.bigquery_client
-    storage_client = config.storage_client
+    """Load Supabase Postgres data into BigQuery"""
 
-    blobs = storage_client.list_blobs(
-        config.bucket,
-        prefix="supabase/"
-    )
+    data = []
 
-    job_config = bigquery.LoadJobConfig(
-        source_format=bigquery.SourceFormat.PARQUET,
-        autodetect=False,
-        create_disposition="CREATE_IF_NEEDED",
-        write_disposition="WRITE_TRUNCATE"
-    )
+    for file in fs.glob(f"{config.GCS_BUCKET_NAME}/supabase/*.parquet"):
+        df = pd.read_parquet(f"gs://{file}", engine="pyarrow")
+        df["load_time"] = pd.Timestamp.now(tz="UTC")
+        df["src"] = "supabase"
+        data.append(df)
 
-    for blob in blobs:
+        table_name = file.split("/")[-1].replace(".parquet", "")
 
-        if blob.name.endswith(".parquet"):
+        table_id = f"{config.PROJECT_ID}.landing_layer.{table_name}"
 
-            table_name = blob.name.split("/")[-1].replace(".parquet", "")
-
-            gcs_uri = f"{config.BUCKET_PATH}/{blob.name}"
-
-            table_id = (
-                f"cdebite-v2-516921.landing_layer.{table_name}"
-            )
-
-            # print(f'Loading {blob.name}...')
-
-            job = bigquery_client.load_table_from_uri(
-                gcs_uri,
+        job = bigquery_client.load_table_from_dataframe(
+                df,
                 table_id,
-                job_config=job_config
-            )
+                job_config=bigquery.LoadJobConfig(
+                    write_disposition="WRITE_TRUNCATE"
+                )
+        )
 
-            # print("Job Done")
-
-            job.result()
-
-            # print(f'Successfully loaded all tables into BigQuery')
-
-
-print("Successfully loaded all tables into BigQuery'")
-
+        job.result()
+        print(f"Loaded {job.output_rows} rows into {table_id}")
 
 if __name__ == "__main__":
     load_supabase_to_bq()

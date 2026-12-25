@@ -1,57 +1,38 @@
-"""Loads Data from Googlesheets saved in GCS bucket into BigQuery"""
-from google.cloud import bigquery
-from googlesheets import bucket
+"""Load S3 Parquet files into BigQuery."""
+
+import gcsfs
+import pandas as pd
 import config
+from google.cloud import bigquery
 
-print("Loading the Google Sheets data to BigQuery")
+bigquery_client = config.bigquery_client
+fs = gcsfs.GCSFileSystem(project=config.PROJECT_ID)
 
+def load_gsheets_to_bq():
+    """Loading Googlesheet Data to BigQuery"""
 
-def load_googlesheets_to_bq():
-    """Loads data from Googlesheets into BigQuery"""
-    bigquery_client = config.bigquery_client
-    storage_client = config.storage_client
+    data = []
 
-    blobs = storage_client.list_blobs(
-        bucket,
-        prefix="google_sheets/"
-    )
+    for file in fs.glob(f"{config.GCS_BUCKET_NAME}/google_sheets/*.parquet"):
+        df = pd.read_parquet(f"gs://{file}", engine="pyarrow")
+        df["load_time"] = pd.Timestamp.now(tz="UTC")
+        df["src"] = "googlesheets"
+        data.append(df)
 
-    job_config = bigquery.LoadJobConfig(
-        source_format=bigquery.SourceFormat.PARQUET,
-        autodetect=True,
-        write_disposition="WRITE_TRUNCATE"
-    )
+        table_name = file.split("/")[-1].replace(".parquet", "")
 
-    for blob in blobs:
+        table_id = f"{config.PROJECT_ID}.landing_layer.{table_name}"
 
-        if blob.name.endswith(".parquet"):
-
-            table_name = blob.name.split("/")[-1].replace(".parquet", "")
-
-            gcs_uri = f"{config.BUCKET_PATH}/{blob.name}"
-
-            table_id = (
-                f"{config.PROJECT_ID}.landing_layer.{table_name}"
-            )
-
-            # print(f'Loading {blob.name}...')
-
-            job = bigquery_client.load_table_from_uri(
-                gcs_uri,
+        job = bigquery_client.load_table_from_dataframe(
+                df,
                 table_id,
-                job_config=job_config
-            )
+                job_config=bigquery.LoadJobConfig(
+                    write_disposition="WRITE_TRUNCATE"
+                )
+        )
 
-            # print("Job Done")
-
-            job.result()
-
-            # print(f'Successfully loaded {table_name} into BigQuery')
-
-
-print("Loading Google Sheets Data to BigQuery completed")
-
+        job.result()
+        print(f"Loaded {job.output_rows} rows into {table_id}")
 
 if __name__ == "__main__":
-    load_googlesheets_to_bq()
-
+    load_gsheets_to_bq()

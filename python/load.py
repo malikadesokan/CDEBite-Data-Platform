@@ -1,7 +1,7 @@
 """Loads data into BigQuery"""
 import logging
 from s3_to_bq import load_s3_to_bq
-from sheets_to_bq import load_googlesheets_to_bq
+from sheets_to_bq import load_gsheets_to_bq
 from supabase_to_bq import load_supabase_to_bq
 
 
@@ -17,7 +17,7 @@ def full_load():
     """Loads all the data from the 3 sources into BigQuery"""
 
     loader = {
-        "Google Sheets": load_googlesheets_to_bq,
+        "Google Sheets": load_gsheets_to_bq,
         "Supabase Poostgres" : load_supabase_to_bq,
         "s3" : load_s3_to_bq
     }
