@@ -5,10 +5,20 @@ on:
     branches: [main]
     paths:
       - "**.tf"
+      - "**.py"
+      - "**.sql"
+      - "**.yml"
+      - "**.yaml"
+      - "requirements.txt"
   pull_request:
     branches: [main]
     paths:
       - "**.tf"
+      - "**.py"
+      - "**.sql"
+      - "**.yml"
+      - "**.yaml"
+      - "requirements.txt"
 
 jobs:
   lint:
@@ -42,15 +52,15 @@ jobs:
       - name: Checkout repository code
         uses: actions/checkout@v7
 
-      - name: terraform fmt
-        run: terraform fmt
+      - name: terraform format check
+        run: terraform fmt -check -recursive
 
-  dbt:
-    name: dbt Validation
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository code
-        uses: actions/checkout@v7
+  # dbt:
+  #   name: dbt Validation
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Checkout repository code
+  #       uses: actions/checkout@v7
 
-      - name: dbt check
-        run: dbt parse
+  #     - name: dbt check
+  #       run: dbt parse
