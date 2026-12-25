@@ -84,5 +84,15 @@ with DAG(
     )
 
 
-(start >> extract >> extract_2 >> extract_3 >> load_sheets_to_bq >> load_s3_to_bq >>
- load_supabase_to_bq >> dbt_debug >> dbt_build >> end)
+(
+    start 
+    >> extract 
+    >> extract_2 
+    >> extract_3 
+    >> load_sheets_to_bq 
+    >> load_s3_to_bq 
+    >> load_supabase_to_bq 
+    >> dbt_debug 
+    >> dbt_build 
+    >> end
+)
