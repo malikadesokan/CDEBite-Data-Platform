@@ -12,3 +12,4 @@ airflow/plugins
 .vscode
 logs/*.sql
 python/*.log
+python/test.py
