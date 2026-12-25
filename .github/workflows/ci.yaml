@@ -54,4 +54,3 @@ jobs:
 
       - name: dbt check
         run: dbt parse
-        path: ./cdebite-platform
