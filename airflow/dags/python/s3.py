@@ -2,7 +2,7 @@
 import logging
 import gcsfs
 import boto3
-import config
+from python import config
 
 logging.basicConfig(
     level=logging.INFO,

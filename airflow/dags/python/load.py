@@ -1,8 +1,8 @@
 """Loads data into BigQuery"""
 import logging
-from s3_to_bq import load_s3_to_bq
-from sheets_to_bq import load_gsheets_to_bq
-from supabase_to_bq import load_supabase_to_bq
+from python.s3_to_bq import load_s3_to_bq
+from python.sheets_to_bq import load_gsheets_to_bq
+from python.supabase_to_bq import load_supabase_to_bq
 
 
 logging.basicConfig(
@@ -33,6 +33,8 @@ def full_load():
             raise
 
     logger.info("Data loaded successfully into BigQuery from all sources")
+
+    return  "Data loaded successfully into BigQuery from all sources"
 
 
 if __name__ == "__main__":

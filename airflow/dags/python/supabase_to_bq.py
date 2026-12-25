@@ -1,9 +1,9 @@
 """Load Supabase files into BigQuery."""
-
+import uuid
 import gcsfs
 import pandas as pd
-import config
 from google.cloud import bigquery
+from python import config
 
 bigquery_client = config.bigquery_client
 fs = gcsfs.GCSFileSystem(project=config.PROJECT_ID)
@@ -15,6 +15,12 @@ def load_supabase_to_bq():
 
     for file in fs.glob(f"{config.GCS_BUCKET_NAME}/supabase/*.parquet"):
         df = pd.read_parquet(f"gs://{file}", engine="pyarrow")
+        for col in df.columns:
+            if col.endswith("_id"):
+                df[col] = df[col].apply(
+                    lambda x: str(uuid.UUID(bytes=x))
+                    if isinstance(x,bytes) else str(x)
+                ).astype("string")
         df["load_time"] = pd.Timestamp.now(tz="UTC")
         df["src"] = "supabase"
         data.append(df)

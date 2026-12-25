@@ -1,7 +1,9 @@
 """Extract Postgres tables and save to GCS"""
-import config
+
 import pandas as pd
 from sqlalchemy import create_engine
+from python import config
+
 
 engine = create_engine(
     config.DATABASE_URL

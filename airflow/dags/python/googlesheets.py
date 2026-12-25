@@ -2,7 +2,8 @@
 
 import logging
 import pandas as pd
-import config
+from python import config
+
 
 logging.basicConfig(level=logging.INFO)
 

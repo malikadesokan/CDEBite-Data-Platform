@@ -2,8 +2,8 @@
 
 import gcsfs
 import pandas as pd
-import config
 from google.cloud import bigquery
+from python import config
 
 bigquery_client = config.bigquery_client
 fs = gcsfs.GCSFileSystem(project=config.PROJECT_ID)

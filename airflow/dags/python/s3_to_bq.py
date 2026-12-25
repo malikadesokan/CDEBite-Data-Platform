@@ -2,13 +2,13 @@
 
 import gcsfs
 import pandas as pd
-import config
 from google.cloud import bigquery
+from python import config
 
 bigquery_client = config.bigquery_client
 fs = gcsfs.GCSFileSystem(project=config.PROJECT_ID)
 
-def load_s3_to_bq(folder):
+def load_s3(folder):
     """Load Parquet files from s3 to BigQuery."""
 
     data = []
@@ -39,6 +39,11 @@ def load_s3_to_bq(folder):
     print(f"Loaded {job.output_rows} rows into {table_id}")
 
 
+def load_s3_to_bq():
+    """Loads both s3 to BigQuery"""
+    load_s3("app_events")
+    load_s3("driver_gps_pings") 
+
+
 if __name__ == "__main__":
-    load_s3_to_bq("app_events")
-    load_s3_to_bq("driver_gps_pings")
+    load_s3_to_bq()

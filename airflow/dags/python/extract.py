@@ -1,9 +1,9 @@
 """Extracts the Data Source"""
 
 import logging
-from googlesheets import extract_googlesheets
-from supabase import extract_supabase
-from s3 import extract_s3
+from python.googlesheets import extract_googlesheets
+from python.supabase import extract_supabase
+from python.s3 import extract_s3
 
 
 logging.basicConfig(
@@ -35,6 +35,8 @@ def full_extract():
             raise
 
     logger.info("All data extraction processes completed successfully.")
+
+    return "All data extraction processes completed successfully."
 
 
 if __name__ == "__main__":
