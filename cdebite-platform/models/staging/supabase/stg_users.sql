@@ -13,7 +13,7 @@ cleaned AS (
         CAST(signup_at AS TIMESTAMP) AS signup_at,
         CAST(account_status AS STRING) AS account_status,
         CAST(updated_at AS TIMESTAMP) AS updated_at,
-        CAST(source AS STRING) AS src,
+        CAST(src AS STRING) AS src,
         CAST(load_time AS TIMESTAMP) AS load_time
     FROM users
 )

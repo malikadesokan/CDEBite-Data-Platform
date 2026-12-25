@@ -16,7 +16,7 @@ cleaned AS (
         CAST(is_active AS BOOLEAN) AS is_active,
         CAST(created_at AS TIMESTAMP) AS created_at,
         CAST(updated_at AS TIMESTAMP) AS updated_at,
-        CAST(source AS STRING) AS src,
+        CAST(src AS STRING) AS src,
         CAST(load_time AS TIMESTAMP) AS load_time
     FROM restaurants
 )

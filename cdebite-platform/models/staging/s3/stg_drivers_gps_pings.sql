@@ -19,7 +19,7 @@ cleaned AS (
         CAST(courier_status AS STRING) AS courier_status,
         CAST(battery_pct AS INT64) AS battery_pct,
         CAST(load_time AS TIMESTAMP) AS load_time,
-        CAST(source_system AS STRING) AS src
+        CAST(src AS STRING) AS src
     FROM drivers_gps_pings
 )
 

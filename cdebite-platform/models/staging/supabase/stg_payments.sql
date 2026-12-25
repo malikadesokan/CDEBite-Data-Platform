@@ -15,7 +15,7 @@ cleaned AS (
         CAST(attempt_number AS INT64) AS attempt_number,
         CAST(created_at AS TIMESTAMP) AS created_at,
         CAST(updated_at AS TIMESTAMP) AS updated_at,
-        CAST(source AS STRING) AS src,
+        CAST(src AS STRING) AS src,
         CAST(load_time AS TIMESTAMP) AS load_time
     FROM payments
 )

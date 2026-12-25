@@ -15,7 +15,7 @@ cleaned AS (
         CAST(start_date AS TIMESTAMP) AS start_time,
         CAST(end_date AS TIMESTAMP) AS end_time,
         CAST(target_city AS STRING) AS target_city,
-        CAST(source_system AS STRING) AS src,
+        CAST(src AS STRING) AS src,
         CAST(load_time AS TIMESTAMP) AS load_time
     FROM campaign_promos
 )

@@ -13,7 +13,7 @@ cleaned AS (
         CAST(unit_price AS NUMERIC) AS unit_price,
         CAST(line_total AS NUMERIC) AS line_total,
         CAST(created_at AS TIMESTAMP) AS created_at,
-        CAST(source AS STRING) AS src,
+        CAST(src AS STRING) AS src,
         CAST(load_time AS TIMESTAMP) AS load_time
     FROM order_items
 )

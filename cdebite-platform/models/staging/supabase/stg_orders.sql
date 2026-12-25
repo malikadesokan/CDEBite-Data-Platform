@@ -23,7 +23,7 @@ cleaned AS (
         CAST(delivered_at AS TIMESTAMP) AS delivery_time,
         CAST(cancelled_at AS TIMESTAMP) AS cancellation_time,
         CAST(updated_at AS TIMESTAMP) AS updated_at,
-        CAST(source AS STRING) AS src,
+        CAST(src AS STRING) AS src,
         CAST(load_time AS TIMESTAMP) AS load_time
     FROM orders
 )

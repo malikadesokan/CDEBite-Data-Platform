@@ -17,7 +17,7 @@ cleaned AS (
         CAST(city AS STRING) AS city,
         CAST(event_properties AS STRING) AS event_properties,
         CAST(load_time AS DATETIME) AS load_time,
-        CAST(source_system AS STRING) AS src
+        CAST(src AS STRING) AS src
     FROM app_events
 
 )

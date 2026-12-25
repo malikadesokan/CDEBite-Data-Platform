@@ -10,7 +10,7 @@ cleaned AS (
         CAST(city AS STRING) AS city,
         CAST(vehicle_type AS STRING) AS vehicle,
         CAST(created_at AS TIMESTAMP) AS created_at,
-        CAST(source AS STRING) AS src,
+        CAST(src AS STRING) AS src,
         CAST(load_time AS TIMESTAMP) AS load_time
     FROM couriers
 )

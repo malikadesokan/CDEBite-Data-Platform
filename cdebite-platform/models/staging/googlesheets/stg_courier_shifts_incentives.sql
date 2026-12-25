@@ -13,7 +13,7 @@ cleaned AS (
         CAST(shift_end_ts AS TIMESTAMP) AS shift_endtime,
         CAST(base_hourly_rate AS INT64) AS base_hourly_rate,
         CAST(peak_bonus_per_order AS NUMERIC) AS peak_bonus_per_order,
-        CAST(source_system AS STRING) AS src,
+        CAST(src AS STRING) AS src,
         CAST(load_time AS TIMESTAMP) AS load_time
     FROM courier_shifts_incentives
 )
