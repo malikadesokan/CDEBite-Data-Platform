@@ -1,13 +1,16 @@
-from airflow.sdk import DAG
+import os
 from datetime import datetime
+from airflow.sdk import DAG
+
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.providers.standard.operators.empty import EmptyOperator
 from airflow.providers.standard.operators.python import PythonOperator, BranchPythonOperator
 from airflow.providers.smtp.operators.smtp import EmailOperator
-import os
+
 from python.extract import full_extract
 from python.load import full_load
-from python.validation import load_validation_check, extraction_validation_check, dbt_debug_validation_check, dbt_build_validation_check
+from python.validation import (load_validation_check, extraction_validation_check,
+                               dbt_debug_validation_check, dbt_build_validation_check)
 
 
 DBT_PROJECT_DIR = "/opt/airflow/cdebite-platform"
@@ -103,7 +106,7 @@ with DAG(
 
     extraction_failure_alert = EmailOperator(
         task_id="extraction_failure_alert",
-        to=["ademolahrh@gmail.com"],
+        to=["locaf46266@acebote.com"],
         subject="CDEBite - Extraction Failure {{ ds }}",
         html_content="""
         <p>Hi Abdul,</p>
@@ -120,7 +123,7 @@ with DAG(
 
     load_failure_alert = EmailOperator(
         task_id="load_failure_alert",
-        to=["ademolahrh@gmail.com"],
+        to=["locaf46266@acebote.com"],
         subject="CDEBite - Loading Failure {{ ds }}",
         html_content="""
         <p>Hi Abdul,</p>
@@ -137,7 +140,7 @@ with DAG(
 
     dbt_debug_failure_alert = EmailOperator(
         task_id="dbt_debug_failure_alert",
-        to=["ademolahrh@gmail.com"],
+        to=["locaf46266@acebote.com"],
         subject="CDEBite - dbt Debug Failure {{ ds }}",
         html_content="""
         <p>Hi Abdul,</p>
@@ -153,7 +156,7 @@ with DAG(
 
     dbt_build_failure_alert = EmailOperator(
         task_id="dbt_build_failure_alert",
-        to=["ademolahrh@gmail.com"],
+        to=["locaf46266@acebote.com"],
         subject="CDEBite - dbt Build Requires Investigation {{ ds }}",
         html_content="""
         <p>Hi Abdul,</p>
@@ -170,7 +173,7 @@ with DAG(
     # COMPLETION EMAIL
     completion_alert = EmailOperator(
         task_id="completion_alert",
-        to=["ademolahrh@gmail.com"],
+        to=["locaf46266@acebote.com"],
         subject="CDEBite - Pipeline Completed {{ ds }}",
         html_content="""
         <p>Hi Abdul,</p>
@@ -193,43 +196,32 @@ with DAG(
     # DAG Flow
 
     # Extraction
-    start >> extract >> validate_extraction
-
-    validate_extraction >> [
-        load_data,
-        extraction_failure_alert,
-    ]
+    start.set_downstream(extract)
+    extract.set_downstream(validate_extraction)
+    validate_extraction.set_downstream(load_data)
+    validate_extraction.set_downstream(extraction_failure_alert)
 
     # Loading
-    load_data >> validate_load
-
-    validate_load >> [
-        dbt_debug,
-        load_failure_alert,
-    ]
+    load_data.set_downstream(validate_load)
+    validate_load.set_downstream(dbt_debug)
+    validate_load.set_downstream(load_failure_alert)
 
     # dbt Debug
-    dbt_debug >> validate_dbt_debug
-
-    validate_dbt_debug >> [
-        dbt_build,
-        dbt_debug_failure_alert,
-    ]
+    dbt_debug.set_downstream(validate_dbt_debug)
+    validate_dbt_debug.set_downstream(dbt_build)
+    validate_dbt_debug.set_downstream(dbt_debug_failure_alert)
 
     # dbt Build
-    dbt_build >> validate_dbt_build
-
-    validate_dbt_build >> [
-        dbt_docs,
-        dbt_build_failure_alert,
-    ]
+    dbt_build.set_downstream(validate_dbt_build)
+    validate_dbt_build.set_downstream(dbt_docs)
+    validate_dbt_build.set_downstream(dbt_build_failure_alert)
 
     # Documentation and completion
-    dbt_docs >> completion_alert
+    dbt_docs.set_downstream(completion_alert)
 
     # All terminal paths
-    extraction_failure_alert >> end
-    load_failure_alert >> end
-    dbt_debug_failure_alert >> end
-    dbt_build_failure_alert >> end
-    completion_alert >> end
+    extraction_failure_alert.set_downstream(end)
+    load_failure_alert.set_downstream(end)
+    dbt_debug_failure_alert.set_downstream(end)
+    dbt_build_failure_alert.set_downstream(end)
+    completion_alert.set_downstream(end)
