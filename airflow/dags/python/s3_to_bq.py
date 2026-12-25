@@ -8,6 +8,7 @@ from python import config
 bigquery_client = config.bigquery_client
 fs = gcsfs.GCSFileSystem(project=config.PROJECT_ID)
 
+
 def load_s3(folder):
     """Load Parquet files from s3 to BigQuery."""
 
@@ -42,7 +43,7 @@ def load_s3(folder):
 def load_s3_to_bq():
     """Loads both s3 to BigQuery"""
     load_s3("app_events")
-    load_s3("driver_gps_pings") 
+    load_s3("driver_gps_pings")
 
 
 if __name__ == "__main__":
