@@ -14,3 +14,5 @@ logs/*.sql
 python/*.log
 python/test.py
 airflow/dags/orchestrate.py
+airflow/config/
+airflow/logs/

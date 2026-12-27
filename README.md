@@ -1,651 +1,580 @@
-# CDEBite Data Engineering Platform
+# CDEBite Data Platform
 
-> **Project status:** In Development  
-> **Project type:** End-to-end Data Engineering / Analytics Engineering  
-> **Cloud Platform:** Google Cloud Platform (GCP)  
-> **Orchestration:** Apache Airflow  
-> **Transformation:** dbt  
-> **Containerisation:** Docker  
-> **Languages:** Python, SQL  
-> **Analytics:** BigQuery, Power BI
+## 1. Project Introduction
 
----
+The CDEBite Data Platform is an end-to-end data engineering project designed to consolidate data from multiple operational sources into a centralised cloud data warehouse.
 
-## 1. Project Overview
+CDEBite generates data across different systems, including **`Amazon S3, Supabase PostgreSQL and Google Sheets`**. This project establishes an automated pipeline to extract data from these sources, store the extracted files in a Google Cloud Storage (GCS) bucket, load them into BigQuery and transform them into datasets suitable for business intelligence and further analysis.
 
-### Project Brief
+The platform uses Python for data extraction and loading, Terraform for infrastructure provisioning, Docker for containerisation, Apache Airflow for orchestration and dbt for data transformation. GitHub provides version control, while GitHub Actions automates code-quality checks and container image publishing.
 
-This project focuses on designing and implementing an end-to-end data engineering platform for a food delivery business.
-
-The platform integrates data from multiple operational sources, including Amazon S3, Supabase (PostgreSQL) and Google Sheets, into a centralised cloud data warehouse.
-
-The solution is designed to automate data extraction, ingestion, storage, transformation and preparation for downstream analytics and business intelligence.
-
-The project adopts a modular architecture, using Python for data extraction, Docker for containerisation, Apache Airflow for workflow orchestration, Google Cloud Storage for data storage, BigQuery for warehousing and dbt for data transformation.
-
-The ultimate objective is to establish a reliable, scalable and maintainable data platform that supports operational reporting, business performance monitoring and data-driven decision-making.
-
-### Business Context
-
-Food delivery businesses generate data across multiple operational functions, including:
-
-- Customer acquisition and engagement.
-- Order management and fulfilment.
-- Restaurant performance.
-- Courier operations and delivery performance.
-- Payments and financial transactions.
-- Marketing campaigns and promotional activities.
-- Customer support and satisfaction.
-
-When these datasets are distributed across different systems, extracting meaningful business insights becomes challenging.
-
-This project aims to address these challenges by consolidating operational data into a centralised analytical environment.
-
----
+The resulting platform provides a centralised environment for managing operational data and preparing it for reporting and business analysis.
 
 ## 2. Project Objectives
 
-The primary objectives are:
+The primary objectives of the project are:
 
-1. **Data integration:** Consolidate data from multiple operational sources into a centralised platform.
-2. **Automation:** Automate data extraction, ingestion and transformation workflows.
-3. **Containerisation:** Package Python extraction scripts and their dependencies using Docker to improve portability and consistency.
-4. **Orchestration:** Implement Apache Airflow to manage dependencies, execution schedules, retries and monitoring.
-5. **Cloud storage:** Use Google Cloud Storage as the central landing location for extracted files.
-6. **Data warehousing:** Implement BigQuery as the central analytical warehouse.
-7. **Data transformation:** Use dbt to implement modular SQL transformations, data modelling and data quality tests.
-8. **Analytics enablement:** Produce analytics-ready datasets for downstream reporting and Power BI dashboards.
-9. **Maintainability:** Establish a modular, reusable and version-controlled codebase.
-10. **Scalability:** Design the platform to accommodate additional data sources and increasing data volumes.
+1. **Data integration:** Consolidate data from Amazon S3, Supabase PostgreSQL and Google Sheets.
+2. **Automation:** Automate data extraction, loading and transformation processes.
+3. **Cloud infrastructure:** Provision the required Google Cloud resources using Terraform.
+4. **Containerisation:** Package application scripts and dependencies using Docker.
+5. **Orchestration:** Use Apache Airflow to coordinate pipeline execution and manage task dependencies.
+6. **Data warehousing:** Establish BigQuery as the central analytical environment.
+7. **Data transformation:** Implement structured SQL transformations and data quality tests using dbt.
+8. **Analytics:** Prepare analytical datasets for BI reporting and business analysis.
+9. **Version control and CI/CD:** Manage code changes through GitHub and automate validation and container image publishing using GitHub Actions.
 
----
+## 3. Business Challenges and Issues
 
-## 3. Challenges Addressed
+CDEBite's operational data is distributed across multiple systems, making it difficult to consolidate information for reporting and business analysis.
 
-The project is designed to address the following operational and technical challenges.
+The main challenges addressed by this project include:
 
-| Challenge | Proposed solution |
+| Business challenge | Implemented solution |
 |---|---|
-| Data distributed across multiple systems | Centralised ingestion into GCS and BigQuery |
-| Manual and repetitive extraction processes | Automated Python extraction scripts |
-| Inconsistent execution environments | Docker containerisation |
-| Lack of centralised workflow management | Apache Airflow orchestration |
-| Data quality and consistency issues | dbt transformations and tests |
-| Difficulty managing dependencies | Airflow task dependencies and dbt model dependencies |
-| Limited accessibility of analytical data | BigQuery and Power BI integration |
-| Maintainability of scripts | Modular Python project structure and Git version control |
+| Data distributed across different platforms | Centralised data in GCS and BigQuery. |
+| Manual and repetitive data extraction | Developed automated Python extraction scripts. |
+| Limited accessibility of consolidated data | Established a centralised analytical warehouse. |
+| Inconsistent data formats and structures | Applied standardisation and validation through dbt. |
+| Difficulty coordinating data processing activities | Implemented Apache Airflow for orchestration. |
+| Inconsistent execution environments | Packaged application dependencies using Docker. |
+| Limited visibility into pipeline execution | Used Airflow task monitoring and execution logs. |
+| Difficulty maintaining and deploying code changes | Introduced GitHub version control and GitHub Actions. |
 
-*These are the challenges the platform is designed to address; actual business impact will be evaluated as implementation progresses.*
+## 4. Architecture
 
----
+### 4.1 Logical Architecture
 
-## 4. Technology Stack
+The logical architecture illustrates how data moves through the platform, from the original source systems to the final analytical environment. this architecture is tools agnostic. The idea is to see how data will move from source to destination before introducing technologies that will facilitate the movement.
 
-| Technology | Purpose |
-|---|---|
-| Python | Data extraction and ingestion |
-| Amazon S3 | Source data platform |
-| Supabase / PostgreSQL | Relational data source |
-| Google Sheets | Operational data source |
-| Google Cloud Storage | Centralised file storage |
-| BigQuery | Cloud data warehouse |
-| dbt Core | Data transformation and testing |
-| Apache Airflow | Workflow orchestration |
-| Docker | Containerisation |
-| Docker Compose | Multi-container management |
-| Git / GitHub | Version control and collaboration |
-| Power BI | Business intelligence and reporting |
-| Terraform | Infrastructure provisioning (planned / optional) |
-| GitHub Actions | CI/CD automation (planned) |
-
----
-
-## 5. Solution Architecture
-
-### High-Level Architecture
-
-```mermaid
-flowchart TD
-    A[Amazon S3] --> D[Python Extraction Scripts]
-    B[Supabase / PostgreSQL] --> D
-    C[Google Sheets] --> D
-
-    D --> E[Google Cloud Storage]
-
-    E --> F[BigQuery Landing Layer]
-
-    F --> G[dbt Transformations]
-
-    G --> H[Staging Layer]
-    H --> I[Intermediate Layer]
-    I --> J[Mart Layer]
-
-    J --> K[Power BI Dashboards]
-
-    L[Apache Airflow] -. Orchestrates .-> D
-    L -. Orchestrates .-> F
-    L -. Orchestrates .-> G
+![CDEBite Logical Architecture](docs/images/CDEBite-conceptual-architecture.png)
+```
+The initial sketch can be found in the drawio file.
 ```
 
-### Architecture Components
+### 4.2 Technical Architecture
 
-**1. Data Sources**
+The technical architecture shows the technologies that will be explored to facilitate the various stages of the pipeline and how they interact.
 
-The platform currently integrates three data sources:
+![CDEBite Technical Architecture](docs/images/CDEBite-Data-Platform-Architecture.png)
+Image generated using AI
+### 4.3 Technology Stack
 
-- Amazon S3.
-- Supabase (PostgreSQL).
-- Google Sheets.
+| Area | Technology | Purpose |
+|---|---|---|
+| Infrastructure as Code | Terraform | Provision Google Cloud resources and manage infrastructure configuration. |
+| Data extraction and loading | Python | Extract data from source systems and load files into BigQuery. |
+| Data lake | Google Cloud Storage | Store extracted source files before warehouse ingestion. |
+| Data warehouse | BigQuery | Centralise data for analytical processing. |
+| Transformation | dbt Core | Manage SQL transformations, dependencies and data quality tests. |
+| Orchestration | Apache Airflow | Coordinate and monitor pipeline execution. |
+| Containerisation | Docker | Package application code and dependencies. |
+| Container registry | Google Artifact Registry | Store versioned Docker images. |
+| Version control | Git and GitHub | Manage source code and project changes. |
+| CI/CD | GitHub Actions | Automate code validation and container image publishing. |
+| Business intelligence | Power BI | Connect to analytical datasets for reporting. |
+| Architecture and modelling diagrams | draw.io | Design architecture and data models. |
 
-**2. Data Extraction**
+## 5. Data Discovery and Modelling
 
-Python scripts are developed independently for each source. Their responsibilities include connecting to the respective systems, extracting datasets and transferring the extracted files into Google Cloud Storage.
+Before developing the transformation models, the source datasets were reviewed to understand their structures, column definitions, data types, relationships and levels of detail.
 
-**3. Cloud Storage**
+Understanding the grain of each dataset was particularly important when determining relationships and joining tables, helping to prevent unintended row multiplication.
 
-Google Cloud Storage acts as the central storage location for extracted data before it is loaded into BigQuery.
+### 5.1 Source Data Model
 
-**4. Data Warehouse**
+The initial data model represents the relationships identified across the source datasets during data discovery.
 
-BigQuery provides the central analytical environment. Data is organised into four logical layers:
+![CDEBite Source Data Model](docs/images/CDEBite-modelling.png)
 
-| Layer | Responsibility |
-|---|---|
-| Landing | Raw ingested data |
-| Staging | Initial cleaning, validation and standardisation |
-| Intermediate | Business logic, joins and reusable transformations |
-| Mart | Analytics-ready fact and dimension tables |
+### 5.2 Mart Layer Dimensional Model
 
-**5. Data Transformation**
+The final analytical model organises data into fact and dimension tables to support reporting and business analysis.
 
-dbt is responsible for SQL-based transformations, model dependencies, documentation and data quality testing.
+![CDEBite Mart Dimensional Model](docs/images/marts-dimensional-model.png)
 
-**6. Orchestration**
+## 6. Project Structure
 
-Apache Airflow coordinates the execution of extraction, loading and transformation tasks.
-
-**7. Reporting**
-
-Power BI connects to the mart layer to support reporting and business performance analysis.
-
----
-
-## 6. Project Repository Structure
-
-The repository is organised to separate extraction logic, orchestration, transformation and infrastructure configuration.
+The repository separates infrastructure, extraction, orchestration, transformation and deployment responsibilities.
 
 ```text
-cdebite-platform/
+CDEBite-Data-Platform/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 │
 ├── airflow/
 │   ├── dags/
-│   │   └── food_delivery_dag.py
-│   ├── config/
-│   ├── logs/
-│   ├── plugins/
+│   │   ├── python/
+│   │   │   ├── config.py
+│   │   │   ├── extract.py
+│   │   │   ├── load.py
+│   │   │   ├── validation.py
+│   │   │   └── ...
+│   │   └── orchestrate.py
+│   ├── Dockerfile
 │   └── docker-compose.yaml
 │
-├── python_scripts/
-│   ├── s3.py
-│   ├── supabase.py
-│   ├── googlesheets.py
-│   ├── config.py
-│   └── ...
+├── cdebite-platform/
+│   ├── macros/
+│   ├── models/
+│   │   ├── staging/
+│   │   │   ├── stg_orders.sql
+│   │   │   └── ...
+│   │   ├── intermediate/
+│   │   │   ├── int_orders.sql
+│   │   │   └── ...
+│   │   └── marts/
+│   │       ├── dim/
+│   │       └── fact/
+│   │           ├── miscellaneous/
+│   │           ├── operations/
+│   │           └── performance/
+│   ├── dbt_project.yml
+│   ├── profiles.yml
+│   └── README.md
 │
-├── dbt/
-│   └── cdebite_platform/
-│       ├── models/
-│       │   ├── staging/
-│       │   ├── intermediate/
-│       │   └── marts/
-│       ├── macros/
-│       ├── tests/
-│       ├── dbt_project.yml
-│       └── profiles.yml
+├── docs/
+│   └── images/
+│
+├── python/
+│   ├── extract/
+│   │   └── ...
+│   ├── load/
+│   │   └── ...
+│   ├── config.py
+│   ├── full_extract.py
+│   └── full_load.py
 │
 ├── terraform/
 │   └── ...
 │
-├── Dockerfile
-├── requirements.txt
+├── .dockerignore
 ├── .env.example
 ├── .gitignore
+├── Dockerfile
+├── draw.io
 └── README.md
 ```
 
-*Note: This is the proposed documentation structure. Update it to reflect the actual repository layout as the project evolves.*
+### Directory descriptions
 
----
+| Directory | Responsibility |
+|---|---|
+| `.github/workflows` | Contains the GitHub Actions workflow for automated checks and image publishing. |
+| `airflow` | Contains the Airflow DAG, orchestration scripts, Dockerfile and Docker Compose configuration. |
+| `cdebite-platform` | Contains dbt macros, staging, intermediate and mart models. |
+| `docs/images` | Stores architecture and data modelling diagrams. |
+| `python` | Contains individual python scripts for the source systems to extract data from source, save in GCS bucket and load to BigQuery. |
+| `terraform` | Contains infrastructure provisioning configurations. |
 
-## 7. Implementation and Setup
+The root-level Dockerfile is used to build the application image for publishing to Google Artifact Registry, while the Airflow Dockerfile defines the custom Airflow execution environment.
 
-This section documents the steps taken to build the platform.
+## 7. Pipeline Workflow
 
-### Phase 1: Project Initialisation
+The pipeline follows an ELT approach, where source data is extracted and loaded into the warehouse before analytical transformations are applied.
 
-- Created the GitHub repository.
-- Established the initial project directory structure.
-- Identified the data sources and extraction requirements.
-- Selected the technology stack.
-- Configured the Python development environment.
-- Established dependency management.
+The main workflow consists of the following stages:
 
-**Key considerations:**
-- Separation of concerns.
-- Reusable functions.
-- Environment configuration.
-- Version control.
+1. **Data extraction:** Python scripts extract data from Amazon S3, Supabase PostgreSQL and Google Sheets.
+2. **Cloud storage:** Extracted files are transferred to their respective directories within a GCS bucket. All files stored in GCS are in Parquet format.
+3. **Warehouse ingestion:** Python loading scripts retrieve the files from GCS and load them into BigQuery's `landing_layer`.
+4. **Staging:** dbt standardises column names, data types and structures, and performs initial validation.
+5. **Intermediate transformations:** Related datasets are joined and prepared for analytical modelling.
+6. **Mart development:** dbt creates fact and dimension tables in the `mart_layer`.
+7. **Data quality:** dbt tests validate the resulting models.
+8. **Orchestration:** Airflow coordinates the extraction, loading and transformation tasks, manages dependencies and records execution logs.
+9. **Reporting:** BI tools can connect to the mart layer for business intelligence and reporting.
 
-### Phase 2: Python Data Extraction
+### BigQuery Dataset Structure
 
-Developed independent Python scripts to extract data from the three sources.
+The warehouse is organised into four datasets:
 
-**S3 extraction**
-- Configure AWS credentials.
-- Establish connection to Amazon S3.
-- Identify and retrieve relevant files.
-- Transfer extracted data to GCS.
+| Dataset | Responsibility |
+|---|---|
+| `landing_layer` | Stores data ingested from GCS. |
+| `staging_layer` | Handles initial cleaning, validation and standardisation. |
+| `intermediate_layer` | Contains joins and reusable business transformations. |
+| `mart_layer` | Contains analytics-ready fact and dimension tables. |
 
-**Supabase extraction**
-- Establish PostgreSQL connection.
-- Extract relevant tables.
-- Export datasets.
-- Transfer extracted data to GCS.
+## 8. Project Setup: From Start to Finish
 
-**Google Sheets extraction**
-- Configure Google service account credentials.
-- Authenticate with the Google Sheets API.
-- Extract spreadsheet data.
-- Transfer extracted data to GCS.
+The following steps outline how to set up the project, provision the infrastructure, configure the application and run the pipeline.
 
-### Phase 3: Cloud Storage and BigQuery
+### 8.1 Prerequisites
 
-- Created the GCS bucket.
-- Established the required storage structure.
-- Configured service account authentication.
-- Implemented Python loading scripts.
-- Created the BigQuery datasets.
-- Implemented data loading from GCS into BigQuery.
+Ensure the following are installed or available:
 
-**BigQuery dataset structure:**
+- Git
+- Python
+- Docker and Docker Compose
+- Google Cloud CLI (`gcloud`)
+- Terraform
+- A Google Cloud account with appropriate permissions
+- A Google Cloud project
 
-```text
-GCP Project
-│
-├── landing_layer
-├── staging_layer
-├── intermediate_layer
-└── mart_layer
+You will also need access to the Amazon S3 bucket, Supabase database and Google Sheets used by the project.
+
+### 8.2 Initialise the Repository
+
+Clone the repository:
+
+```bash
+git clone <REPOSITORY_URL>
+
+cd CDEBite-Data-Platform
 ```
 
-### Phase 4: Containerisation with Docker
+Create the project environment and install the required Python dependencies:
 
-Docker was introduced to package the Python scripts and their dependencies into a consistent execution environment.
+```bash
+python -m venv .venv
 
-Implementation steps:
+source .venv/bin/activate
 
-1. Created a Dockerfile.
-2. Selected an appropriate Python base image.
-3. Installed project dependencies.
-4. Configured environment variables.
-5. Configured access to credentials.
-6. Built the Docker image.
-7. Tested script execution inside the container.
+pip install -r requirements.txt
+```
 
-**Key learning:** Containerisation ensures that the scripts can execute in a controlled environment without depending on locally installed packages or machine-specific configurations.
+On Windows PowerShell, activate the environment using:
 
-### Phase 5: Apache Airflow Orchestration
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-Apache Airflow was introduced to automate and manage the execution of the data pipeline.
+### 8.3 Configure Google Cloud
 
-Implementation steps:
+Authenticate with Google Cloud:
 
-1. Created the Airflow project directory.
-2. Configured Docker Compose.
-3. Set up the Airflow services and metadata database.
-4. Configured shared volumes for DAGs, logs, plugins and configuration.
-5. Mounted the Python scripts directory into the Airflow environment.
-6. Configured service account credentials.
-7. Created a DAG to coordinate extraction and loading tasks.
-8. Integrated Python scripts into Airflow.
-9. Introduced task dependencies and retry configurations.
-10. Tested task execution through the Airflow interface.
+```bash
+gcloud auth login
 
-**Current orchestration objective:**
+gcloud config set project <GCP_PROJECT_ID>
+
+gcloud auth application-default login
+```
+
+Configure the required project, region and authentication settings.
+
+Create or configure the appropriate service account with the permissions required for GCS, BigQuery and infrastructure provisioning.
+
+### 8.4 Provision Infrastructure Using Terraform
+
+Terraform is used to provision the required cloud resources, including:
+
+- Google Cloud Storage bucket.
+- BigQuery datasets.
+- Required IAM permissions.
+
+The Terraform state file is stored remotely in a GCS bucket rather than being maintained solely on the local machine.
+
+Before initialising Terraform, create the state bucket and configure the GCS backend in the relevant backend configuration.
+
+Initialise Terraform:
+
+```bash
+cd terraform
+
+terraform init
+```
+
+Format and validate the configuration:
+
+```bash
+terraform fmt
+
+terraform validate
+```
+
+Review the resources Terraform intends to create:
+
+```bash
+terraform plan
+```
+
+Apply the configuration:
+
+```bash
+terraform apply
+```
+
+Review the proposed changes before confirming the deployment.
+
+Return to the repository root:
+
+```bash
+cd ..
+```
+
+### 8.5 Configure Python Extraction and Loading Scripts
+
+Configure the environment variables required by the Python scripts.
+
+Create a local environment file:
+
+```bash
+cp .env.example .env
+```
+
+Populate the required variables, including the relevant GCP, AWS and Supabase connection details.
+
+Ensure that the Google Sheets credentials and other authentication details are available to the scripts.
+
+Test the individual extraction scripts before running the combined extraction process.
+
+The individual scripts are organised within `python/extract` and `python/load`.
+
+Run the combined extraction and loading scripts after confirming that the individual processes work correctly:
+
+```bash
+python python/full_extract.py
+
+python python/full_load.py
+```
+
+Confirm that the extracted files are available in GCS and the expected tables have been created in BigQuery.
+
+### 8.6 Configure dbt
+
+Install the BigQuery adapter if it is not already included in the project dependencies:
+
+```bash
+pip install dbt-bigquery
+```
+
+Configure the dbt project and its profile to reference the correct GCP project, authentication method, location and datasets.
+
+Check the connection:
+
+```bash
+dbt debug
+```
+
+Install project dependencies:
+
+```bash
+dbt deps
+```
+
+Compile the models:
+
+```bash
+dbt compile
+```
+
+Build the transformation models and execute the configured tests:
+
+```bash
+dbt build
+```
+Build documentation for your dbt project, including model descriptions, column metadata, dependencies and lineage, creating a browasable documentation site
+
+```bash
+dbt docs generate
+```
+
+Ensure the model configurations correctly map staging, intermediate and mart models to their respective BigQuery datasets.
+
+### 8.7 Apache Airflow Orchestration
+
+Apache Airflow is used to orchestrate the end-to-end pipeline through a Directed Acyclic Graph (DAG). The DAG coordinates the extraction, validation, loading and transformation tasks, ensuring that each stage runs according to its dependencies.
+
+**DAG workflow**
+
+The pipeline follows the sequence below:
+
+1. Extract data from source.
+2. Validate the extraction result.
+3. Load the extracted Parquet files from GCS into BigQuery.
+4. Validate the loading task before proceeding.
+5. Execute `dbt debug` to check connections.
+6. Execute `dbt build` to run models and validate the test.
+7. Send a pipeline success notification once all tasks complete successfully.
+
+The same validation and failure-handling approach is applied across the different pipeline stages.
+
+**Simplified DAG structure**
 
 ```text
 Start
   |
   v
-Extract S3
+Extract data
   |
   v
-Extract Supabase
+Validate data extraction
+  |
+  +---- Failure ----> Send Failure Notification
+  |
+ Success
   |
   v
-Extract Google Sheets
+Load Data into BigQuery
   |
   v
-Load data into BigQuery
+Validate Loading
+  |
+  +---- Failure ----> Send Failure Notification
+  |
+ Success
   |
   v
-Execute dbt transformations
+dbt Debug
+  |
+  v
+dbt Build
+  |
+  +---- Failure ----> Send Failure Notification
+  |
+ Success
+  |
+  v
+Send Success Notification
   |
   v
 Complete
 ```
 
-*Update this workflow to reflect the final DAG dependencies and whether extraction tasks execute sequentially or in parallel.*
+**Running the Airflow environment**
 
-### Phase 6: dbt Integration
-
-dbt was introduced to manage the transformation layer within BigQuery.
-
-Implementation steps:
-
-1. Installed dbt Core and the BigQuery adapter.
-2. Initialised the dbt project.
-3. Configured `dbt_project.yml`.
-4. Configured `profiles.yml`.
-5. Established BigQuery authentication.
-6. Defined source tables.
-7. Created staging models.
-8. Developed intermediate models.
-9. Developed analytical mart models.
-10. Configured data quality tests.
-11. Integrated dbt commands into Airflow using BashOperator.
-
-**Commands used:**
+Navigate to the Airflow directory:
 
 ```bash
-dbt debug
-
-dbt deps
-
-dbt compile
-
-dbt build
+cd airflow
 ```
 
-**Airflow integration example:**
-
-```python
-dbt_build = BashOperator(
-    task_id="dbt_build",
-    bash_command="""
-        dbt build \
-            --project-dir /opt/airflow/cdebite-platform \
-            --profiles-dir /opt/airflow/cdebite-platform \
-            --target prod
-    """
-)
-```
-
-*The dbt integration is currently being tested. Successful project loading and BigQuery connection have been established, while model execution and dataset configuration require further validation.*
-
-### Phase 7: Business Intelligence
-
-This phase will focus on connecting Power BI to the BigQuery mart layer.
-
-Activities:
-
-- Establish BigQuery connectivity.
-- Identify analytical requirements.
-- Develop fact and dimension models.
-- Define business KPIs.
-- Develop dashboard layouts.
-- Validate reporting metrics against source data.
-
----
-
-## 8. Challenges Encountered and Resolutions
-
-This section records technical issues encountered during implementation, their root causes and the solutions applied.
-
-| Area | Challenge | Resolution / Current status |
-|---|---|---|
-| Docker | Dependency and image configuration issues | Custom Airflow image introduced |
-| Docker | File permissions and directory ownership | Investigated container user and volume ownership |
-| Airflow | Python script import and path issues | Configured script directory mounting and Python paths |
-| Airflow | Credential file not found | Configured credential file path within the container |
-| Airflow | Worker environment variables unavailable | Investigating `.env` and Docker Compose environment inheritance |
-| dbt | dbt executable unavailable in Airflow | Installed dbt BigQuery adapter in custom image |
-| dbt | Invalid project naming convention | Changed project identifier to use underscores |
-| dbt | BigQuery dataset not found | Investigating dataset existence, project ID and location |
-| dbt | Unused configuration paths | Aligning model configuration paths with project name |
-| dbt | Incorrect destination dataset naming | Reviewing schema configuration and `generate_schema_name` macro |
-
-### Lessons Learnt
-
-Some of the key lessons from implementation include:
-
-- Installing dependencies locally does not make them available inside Docker containers.
-- Docker volume mounting and environment variable injection are two different concepts.
-- Airflow tasks execute within their assigned execution environment, not necessarily the local development environment.
-- Credentials and file paths must be accessible from within the container.
-- dbt project names and configuration paths must follow dbt naming conventions.
-- A successful database connection does not guarantee that source datasets and transformation models are correctly configured.
-- Separating infrastructure, ingestion, orchestration and transformation responsibilities makes troubleshooting easier.
-
----
-
-## 9. Current Project Status
-
-| Component | Status | Notes |
-|---|---|---|
-| Python extraction scripts | Implemented | Three source integrations |
-| GCS integration | Implemented | Extraction outputs transferred to GCS |
-| BigQuery datasets | Provisioned | Four logical layers |
-| Docker | Implemented | Custom Airflow image |
-| Airflow | Implemented | Docker-based orchestration |
-| Airflow DAG | In development | Extraction, loading and dbt integration |
-| dbt | In development | Project and connection checks working; model execution errors remain |
-| Data quality tests | Configured | Execution validation ongoing |
-| Power BI | Pending | Dashboard development |
-| CI/CD | Planned | GitHub Actions |
-| Infrastructure as Code | To be expanded | Terraform automation |
-
----
-
-## 10. Areas for Improvement
-
-The following improvements will be considered as the platform matures.
-
-### Data Engineering
-
-- Implement incremental data loading.
-- Introduce CDC where appropriate.
-- Implement idempotent ingestion processes.
-- Introduce schema evolution handling.
-- Improve error handling and logging.
-- Implement data freshness checks.
-- Establish data lineage and documentation.
-
-### Orchestration
-
-- Improve DAG modularity.
-- Introduce task groups.
-- Implement appropriate parallel execution.
-- Configure alerting and failure notifications.
-- Improve retry strategies.
-- Implement backfill and recovery procedures.
-
-### dbt and Data Modelling
-
-- Complete the four-layer data architecture.
-- Implement consistent naming conventions.
-- Introduce reusable macros.
-- Improve data quality testing.
-- Implement incremental models where appropriate.
-- Generate dbt documentation.
-- Introduce separate development and production environments when justified.
-
-### DevOps and Deployment
-
-- Implement GitHub Actions for CI/CD.
-- Introduce automated linting and code quality checks.
-- Build and push Docker images to a cloud container registry.
-- Introduce image versioning.
-- Automate infrastructure provisioning using Terraform.
-- Improve secrets management.
-- Introduce automated deployment processes.
-
-### Monitoring and Observability
-
-- Centralise pipeline logs.
-- Implement pipeline execution monitoring.
-- Track data ingestion failures.
-- Monitor transformation execution.
-- Introduce data quality and freshness reporting.
-
----
-
-## 11. Project Review and Reflections
-
-This section will provide an overall assessment of the project once the implementation is complete.
-
-Areas to evaluate:
-
-**Architecture and design**
-- Was the selected architecture appropriate?
-- Were responsibilities separated effectively?
-- Can the platform accommodate additional data sources?
-
-**Automation**
-- How much manual intervention has been eliminated?
-- Are pipelines reliable and repeatable?
-- How effectively does Airflow manage dependencies?
-
-**Data quality**
-- Are transformations producing consistent results?
-- Are data quality tests sufficient?
-- Are analytical outputs accurate?
-
-**Maintainability**
-- Is the code modular and reusable?
-- Is the deployment process repeatable?
-- Can another engineer understand and maintain the platform?
-
-**Performance and cost**
-- What are the pipeline execution times?
-- Are BigQuery queries optimised?
-- Are cloud resources being used efficiently?
-
-### Personal Learning and Development
-
-This project provides practical experience in transitioning from traditional data analysis towards data engineering.
-
-Key learning areas include:
-
-- Building automated ETL/ELT pipelines.
-- Working with cloud-based data infrastructure.
-- Containerising Python applications.
-- Orchestrating workflows with Apache Airflow.
-- Implementing warehouse transformations with dbt.
-- Managing configurations and credentials.
-- Troubleshooting distributed execution environments.
-- Applying software engineering and DevOps principles to data engineering.
-
----
-
-## 12. Future Roadmap
-
-| Priority | Deliverable | Status |
-|---|---|---|
-| 1 | Complete extraction and loading workflows | In progress |
-| 2 | Complete dbt transformations | In progress |
-| 3 | Validate end-to-end Airflow execution | In progress |
-| 4 | Implement incremental loading | Planned |
-| 5 | Develop Power BI dashboards | Planned |
-| 6 | Implement GitHub Actions CI/CD | Planned |
-| 7 | Automate infrastructure with Terraform | Planned |
-| 8 | Implement monitoring and alerting | Planned |
-| 9 | Optimise performance and cloud costs | Planned |
-| 10 | Complete technical documentation | Planned |
-
----
-
-## 13. Getting Started
-
-### Prerequisites
-
-- Python
-- Docker and Docker Compose
-- Git
-- Google Cloud account
-- GCP service account with appropriate permissions
-- BigQuery and Google Cloud Storage access
-- dbt Core with the BigQuery adapter
-
-### Installation
-
-**1. Clone the repository**
-
-```bash
-git clone <repository-url>
-
-cd cdebite-platform
-```
-
-**2. Configure environment variables**
-
-Create a `.env` file using `.env.example` as a template.
-
-```env
-GCP_PROJECT_ID=
-GOOGLE_APPLICATION_CREDENTIALS=
-DBT_PROJECT_DIR=
-DBT_PROFILES_DIR=
-```
-
-Populate the variables with the appropriate configuration.
-
-**3. Configure credentials**
-
-Place the required service account credentials in the configured location. Ensure sensitive files are excluded from version control.
-
-**4. Build the Docker image**
+Build the custom Airflow image and start the services:
 
 ```bash
 docker compose build
-```
-
-**5. Start the services**
-
-```bash
 docker compose up -d
 ```
 
-**6. Verify Airflow services**
+Verify the running containers:
 
 ```bash
 docker compose ps
 ```
 
-**7. Access the Airflow interface**
+Access the Airflow web interface using the configured host and port.
 
-Use the Airflow web interface configured in Docker Compose.
+**Running the DAG**
 
-**8. Run the pipeline**
+1. Locate the pipeline DAG in the Airflow interface.
+2. Enable the DAG if it is paused.
+3. Trigger a manual run.
+4. Monitor task execution through the Grid or Graph view.
+5. Inspect individual task logs where a task fails.
+6. Confirm that the pipeline completes and the appropriate notification is sent.
 
-Enable and trigger the food delivery DAG from the Airflow interface.
+To inspect Airflow logs from the terminal:
 
-*Additional setup instructions, connection configuration and troubleshooting guidance will be added as the project develops.*
+```bash
+docker compose logs -f
+```
+
+To stop the Airflow environment:
+
+```bash
+docker compose down
+```
+
+## 9. Docker Image Build and Publishing
+
+This section covers the separate application Docker image built using the root-level `Dockerfile`. The image is published to Google Artifact Registry and is separate from the custom Airflow image used for orchestration.
+
+### 9.1 Build the Application Image
+
+From the project root, build the Docker image:
+
+```bash
+docker build -t cdebite-platform:latest .
+```
+
+### 9.2 Authenticate with Google Artifact Registry
+
+Configure Docker authentication for the Google Cloud region:
+
+```bash
+gcloud auth configure-docker <REGION>-docker.pkg.dev
+```
+
+### 9.3 Tag the Image
+
+Tag the image using the Artifact Registry repository details:
+
+```bash
+docker tag cdebite-platform:latest \
+<REGION>-docker.pkg.dev/<PROJECT_ID>/<REPOSITORY>/cdebite-platform:latest
+```
+
+### 9.4 Push the Image to Artifact Registry
+
+Push the tagged image to Google Artifact Registry:
+
+```bash
+docker push \
+<REGION>-docker.pkg.dev/<PROJECT_ID>/<REPOSITORY>/cdebite-platform:latest
+```
+
+### 9.5 GitHub Actions Integration
+
+GitHub Actions is used to automate the configured CI checks and Docker image publishing process.
+
+The workflow can be extended to build and publish updated images when changes are pushed to the relevant repository branch.
+
+*Note: Publishing an image to Artifact Registry does not automatically deploy it to the Airflow environment. Deployment requires a separate configuration.*
 
 ---
 
-## 14. Conclusion
+## 10. Challenges Encountered
 
-The Food Delivery Data Engineering Platform is an ongoing project aimed at building a fully automated, cloud-based data pipeline.
+The following challenges were encountered during implementation:
 
-The implementation brings together data integration, cloud storage, data warehousing, transformation, orchestration and containerisation into one cohesive architecture.
+| Area | Challenge | Resolution / Learning |
+|---|---|---|
+| Data integration | Differences in data types across source systems | Standardised relevant data types before loading and transformation. |
+| Google Cloud | Authentication, permissions and OAuth scope issues | Reviewed service account permissions and the required API scopes. |
+| Docker | Dependency and environment configuration across containers | Used custom Docker images and configured the required dependencies. |
+| Airflow | Python script import and file path issues | Reviewed volume mappings and Python paths within the containers. |
+| dbt | Model configuration and BigQuery dataset mapping | Aligned dbt model configurations with the intended warehouse layers. |
 
-Beyond delivering an analytical data platform, the project provides an opportunity to apply software engineering principles to practical data engineering problems.
+### Lessons Learnt
 
-The eventual goal is to establish a production-ready solution that is automated, reliable, scalable, maintainable and capable of supporting business intelligence and operational decision-making.
+Some of the key lessons from the project include:
+
+- Understanding source data structures and relationships before developing the ingestion process.
+- Separating extraction, loading, transformation and reporting responsibilities.
+- Ensuring dependencies and credentials are available within the relevant container environment.
+- Testing individual pipeline components before integrating them into the orchestration workflow.
+- Using infrastructure as code and version control to manage project configurations.
+- Understanding the importance of data types and consistency when moving data between different systems.
 
 ---
 
-**Author:** [Your Name]  
-**Repository:** [GitHub Repository URL]  
-**Last Updated:** [Date]
+## 11. Next Steps
+
+The following improvements will be considered as the platform develops:
+
+### Data Engineering
+
+- **Incremental ingestion:** The datasets used in this project are relatively small and static; therefore, a full-load approach was adopted during implementation. Incremental loading will be explored as a future improvement to process only new or modified records where source metadata supports it.
+- **Change Data Capture (CDC):** Explore CDC for Supabase PostgreSQL to capture database changes and support more efficient data ingestion.
+- **Slowly Changing Dimensions (SCD):** Preserve historical changes to selected dimension attributes where business requirements justify it.
+
+### Data Quality and Monitoring
+
+- **Data freshness and quality:** Introduce freshness checks, source-to-target reconciliation, accepted-value and relationship tests, and operational thresholds.
+- **Observability:** Introduce structured logging, metrics, alerting and a clearer pipeline execution audit trail.
+
+### Deployment and Infrastructure
+
+- **Deployment automation:** Extend image publishing into deployment to a managed or self-hosted Airflow runtime.
+- **Environment separation:** Establish isolated development, test and production configurations and datasets.
+- **Resilience:** Introduce idempotency controls, backfills and recovery procedures to improve pipeline reliability.
+
+---
+
+## 12. Acknowledgements
+
+This project was developed as part of my practical learning and development in data engineering. It provided the opportunity to apply concepts across cloud infrastructure, data ingestion, orchestration, data transformation, containerisation and CI/CD in an end-to-end data platform.

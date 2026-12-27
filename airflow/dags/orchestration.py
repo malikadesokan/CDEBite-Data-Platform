@@ -19,7 +19,7 @@ DBT_PROFILES_DIR = DBT_PROJECT_DIR
 
 
 with DAG(
-    dag_id="cde_test2",
+    dag_id="cdebite-orchestration",
     start_date=datetime(2026, 10, 1),
     schedule=None,
     catchup=False,
