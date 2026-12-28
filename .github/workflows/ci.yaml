@@ -58,12 +58,25 @@ jobs:
       - name: terraform validate
         uses: dflook/terraform-validate@v2
 
-  # dbt:
-  #   name: dbt Validation
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Checkout repository code
-  #       uses: actions/checkout@v7
+  docker:
+    name: Docker Image build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v7
 
-  #     - name: dbt check
-  #       run: dbt parse
+      - name: install the gcloud cli
+        uses: google-github-actions/setup-gcloud@v0
+        with:
+          project_id: ${{ secrets.GOOGLE_PROJECT}}
+          service_account_key: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS}}
+          export_default_credentials: true
+
+      - name: build and push the docker image
+        env:
+          GOOGLE_PROJECT: ${{ secrets.GOOGLE_PROJECT}}
+        run: |
+          gcloud auth configure-docker  europe-west2-docker.pkg.dev
+          docker build -t europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/cdebite/cdebite-image:latest .
+          docker push europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/cdebite
+
