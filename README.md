@@ -81,17 +81,9 @@ Before developing the transformation models, the source datasets were reviewed t
 
 Understanding the grain of each dataset was particularly important when determining relationships and joining tables, helping to prevent unintended row multiplication.
 
-### 5.1 Source Data Model
-
 The initial data model represents the relationships identified across the source datasets during data discovery.
 
 ![CDEBite Source Data Model](docs/images/CDEBite-modelling.png)
-
-### 5.2 Mart Layer Dimensional Model
-
-The final analytical model organises data into fact and dimension tables to support reporting and business analysis.
-
-![CDEBite Mart Dimensional Model](docs/images/marts-dimensional-model.png)
 
 ## 6. Project Structure
 
@@ -163,7 +155,7 @@ CDEBite-Data-Platform/
 | Directory | Responsibility |
 |---|---|
 | `.github/workflows` | Contains the GitHub Actions workflow for automated checks and image publishing. |
-| `airflow` | Contains the Airflow DAG, orchestration scripts, Dockerfile and Docker Compose configuration. |
+| `airflow` | Contains the Airflow DAG, python scripts, orchestration scripts, Dockerfile and Docker Compose configuration. |
 | `cdebite-platform` | Contains dbt macros, staging, intermediate and mart models. |
 | `docs/images` | Stores architecture and data modelling diagrams. |
 | `python` | Contains individual python scripts for the source systems to extract data from source, save in GCS bucket and load to BigQuery. |
