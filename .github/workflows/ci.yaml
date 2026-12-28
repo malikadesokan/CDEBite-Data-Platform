@@ -77,6 +77,6 @@ jobs:
           GOOGLE_PROJECT: ${{ secrets.GOOGLE_PROJECT}}
         run: |
           gcloud auth configure-docker  europe-west2-docker.pkg.dev
-          docker build -t europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/cdebite/cdebite-image:latest .
+          docker build -t europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/cdebite/cdebite-image1:latest .
           docker push europe-west2-docker.pkg.dev/$GOOGLE_PROJECT/cdebite
 
