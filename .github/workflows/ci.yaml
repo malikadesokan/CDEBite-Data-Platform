@@ -21,7 +21,7 @@ on:
       - "requirements.txt"
 
 jobs:
-  lint:
+  python_lint:
     runs-on: ubuntu-latest
     strategy:
       matrix:
