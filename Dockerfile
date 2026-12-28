@@ -8,4 +8,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY python/ ./python/
 COPY airflow/dags/ ./dags/
 
-CMD ["python", "--version"]
+CMD ["python", "extract.py"]
