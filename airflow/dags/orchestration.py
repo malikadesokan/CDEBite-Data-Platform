@@ -21,8 +21,10 @@ DBT_PROFILES_DIR = DBT_PROJECT_DIR
 with DAG(
     dag_id="cdebite-orchestration",
     start_date=datetime(2026, 10, 1),
-    schedule=None,
+    schedule="@daily",
+    default_args={"retries":2},
     catchup=False,
+    tags=["cdebite", "data-engineering"]
 ) as dag:
 
     # START
