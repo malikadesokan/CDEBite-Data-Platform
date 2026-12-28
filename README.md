@@ -467,6 +467,13 @@ Access the Airflow web interface using the configured host and port.
 5. Inspect individual task logs where a task fails.
 6. Confirm that the pipeline completes and the appropriate notification is sent.
 
+**DAG Runs**
+![CDEBite Dag Run](docs/images/airflow-run.png)
+
+**Orchestration Graph**
+![CDEBite Dag Run](docs/images/cdebite-orchestration-graph.png)
+
+
 To inspect Airflow logs from the terminal:
 
 ```bash
@@ -516,6 +523,8 @@ Push the tagged image to Google Artifact Registry:
 docker push \
 <REGION>-docker.pkg.dev/<PROJECT_ID>/<REPOSITORY>/cdebite-platform:latest
 ```
+
+![Docker Image in Google Artifact Registry](docs/images/dockerfile-in-artifact-registry.png)
 
 ### 9.5 GitHub Actions Integration
 
